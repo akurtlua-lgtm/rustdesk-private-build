@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 root = Path.cwd()
 common = root / 'libs/hbb_common'
-if subprocess.check_output(['git', '-C', str(common), 'rev-parse', 'HEAD'], text=True).strip() != 'fae47e024dd83cef6aaecde0aa7d11731df11649':
+if subprocess.check_output(['git', '-C', str(common), 'rev-parse', 'HEAD'], text=True).strip() != '450cc1d7b729cfa8d19b5a7527c9cc2fe54cf5eb':
     raise ValueError('Unexpected shared protocol source; review the exact submodule range first')
 patch = root / 'res/ohos/hbb_common-ohos.patch'
 diff = subprocess.check_output(['git', '-C', str(common), 'diff', '--binary', 'HEAD'])

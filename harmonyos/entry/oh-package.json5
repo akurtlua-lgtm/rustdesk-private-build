@@ -1,6 +1,6 @@
 {
   "name": "entry",
-  "version": "1.5.14",
+  "version": "1.5.16",
   "dependencies": {
     "libentry.so": "file:./src/main/cpp/types/libentry"
   },

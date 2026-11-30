@@ -18,8 +18,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VERSION: '1.5.14'
-  BUILD_NUMBER: '82'
+  VERSION: '1.5.16'
+  BUILD_NUMBER: '84'
   MOBILE_APPLICATION_ID: 'io.github.akurtlualgtm.rustdesk'
   FLUTTER_VERSION: '3.24.5'
   VCPKG_COMMIT_ID: '9e593bb18ea69cc5095e012465dcd675a822ed0d'
@@ -111,6 +111,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 150
     env:
+      RD_PRIVATE_MOBILE_SCREEN_SHARING: 'true'
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
       RD_ID_SERVER: ${{ secrets.RD_ID_SERVER }}
       RD_RELAY_SERVER: ${{ secrets.RD_RELAY_SERVER }}
