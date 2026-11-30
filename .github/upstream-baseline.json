@@ -2,11 +2,11 @@
   "upstream_repository": "rustdesk/rustdesk",
   "upstream_branch": "master",
   "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
-  "last_seen_commit": "669cb8ac62aa20d3626395877d7dd0357aec7ed2",
+  "last_seen_commit": "459b4141ee9173583f91029ef039783416db411c",
   "last_seen_stable_tag": "1.5.3",
   "last_seen_stable_published_at": "2026-11-09T09:43:52Z",
   "policy": "UPSTREAM_SYNC.md",
-  "checked_at": "2026-11-19",
+  "checked_at": "2026-11-30",
   "pending_commits": [
     "bec9853f0d91524cd03a5ed6a7ce98b8f6f63c21",
     "66992ab7378af5052fde486c00cbde6aaa613160",
@@ -33,7 +33,44 @@
     "bca767fcdb8a0b76938b7aeb4ab2782062c53237",
     "a98450a995fc0ecc7245494d4e1d1e592bf1f203",
     "985429669a011729705c293bb6c646024bc3845d",
-    "669cb8ac62aa20d3626395877d7dd0357aec7ed2"
+    "669cb8ac62aa20d3626395877d7dd0357aec7ed2",
+    "0d1cc898288dc5547402ef38164f8555ad10d6a0",
+    "742e507ca66cec7858462ab912d2550628a94de1",
+    "dcb6291116158c7cbd9cb40b5a5c5f7986468904",
+    "304e60492dc87717767c2aab7191c7bbe3af1fe7",
+    "a3b42dfb90dc4742dfdf69b4281c1a73118eb8c0",
+    "1beb7b30c681cda41565ba875e9dcb7958fdf0ab",
+    "326deef884f6937f384bc880b7b0da4306670a06",
+    "da85f7ae699471bd07135d5f44beeba2eabb4c96",
+    "4171ba4d177ff9dab8d1abf6638edb6e87684ac5",
+    "144a743d0a5c124f9dd374bdc1ecc9eb5d433401",
+    "eedf39e3cb1a4007374f134ff6fd5ec007bcb6b7",
+    "e0f1154f74d1943288618f8f90eb9fc53b28dc72",
+    "817ba32b25c4930cd0b8ca7a89aa59b9d4cc94e2",
+    "8e1433d4a24852302700c4dd54e8b901f350077c",
+    "534b047525a2ac3cfea4cd2be5e551298b95f436",
+    "90f3fb136b6ea804643b6125ef9fe2d7bbc6551c",
+    "5a64e7a61ff88b81d576b1f7c5789343f26438d8",
+    "66fabdf305eff91385e4944c0565fa8ef5a7b730",
+    "9724512429b053be04cdb843345e99ddcccdb80e",
+    "cc3300d1bbe3e832e8882daf52df12fe5b2e0100",
+    "51f94394ce61e1f3d26229565c326b2862cbdd1f",
+    "e5afd9c75b540e09f23590b297e0782a843b52fc",
+    "003637af9fbd7d921a8dd075a97dd9d7d7dca1b9",
+    "0039611d7bbbc28d2126dfc29336efa07f0fc871",
+    "b03e55e2665efe8dfb537a75461dd29061721f2f",
+    "a02f76c48dc48299c0da0c93c2f15b01960b98a2",
+    "a0c0963c483fc8f1aeed4547787d1673adcb583c",
+    "45e34a69239c2c2467fd02af8ee97263ff26ef23",
+    "1210eb292c7b91b2435b7f53b5e4ae57a3805cca",
+    "da0ae889005c65686087beb270fc88270f8bff26",
+    "7fb571184e413d1ad9612655dd25f76ffb2d3ef3",
+    "ef49275ddba2e306874e2f476997253229096ed2",
+    "aedb901f10697229127d3617ecc3041508458155",
+    "a98982d702a8387f3f880cace56763bfa85ffc3b",
+    "130b84119b5aa717b1261e516dbc89590d63f069",
+    "64fb67d4f3368e89969340686a8d5e19560552e8",
+    "459b4141ee9173583f91029ef039783416db411c"
   ],
   "partially_integrated_commits": [
     {
@@ -106,6 +143,51 @@
       "source_commit": "5d8a17ba9c85f279b857ccface5843292c882de3",
       "formal_run": 44499127062,
       "verified_at": "2026-11-19"
+    },
+    {
+      "commit": "c50ae975128e3061ee5c209f4eb8fb4a2605380f",
+      "scope": "Omit preset address-book password from sysinfo API upload",
+      "fully_integrated": true,
+      "release": "v1.5.15",
+      "source_commit": "b4fed2b41b1183604d01b5e0fc7d5cdcf9d70372",
+      "formal_run": 46359511033,
+      "verified_at": "2026-11-30"
+    },
+    {
+      "commit": "104ef2a86505ba4988dd7dca040aa92de49ab139",
+      "scope": "Compare write-confirmation mtime at protocol whole-second precision; native regression adapted only to existing test-module context",
+      "fully_integrated": true,
+      "release": "v1.5.15",
+      "source_commit": "b4fed2b41b1183604d01b5e0fc7d5cdcf9d70372",
+      "formal_run": 46359511033,
+      "verified_at": "2026-11-30"
+    },
+    {
+      "commit": "5c680b4d86c994a9de8a598c9afc7e5d3d5061bd",
+      "scope": "Configurable 15–300-second idle API heartbeat, default15, with immediate API-switch retry and native regressions",
+      "fully_integrated": true,
+      "release": "v1.5.15",
+      "source_commit": "b4fed2b41b1183604d01b5e0fc7d5cdcf9d70372",
+      "formal_run": 46359511033,
+      "verified_at": "2026-11-30"
+    },
+    {
+      "commit": "f30effa2987c20fa24748c926a004ceb035d7f1b",
+      "scope": "Exact one-commit portable-pty/filedescriptor ConPTY dynamic-symbol and calling-convention fix; real Windows x64 open/resize/child-exit regression",
+      "fully_integrated": true,
+      "release": "v1.5.15",
+      "source_commit": "b4fed2b41b1183604d01b5e0fc7d5cdcf9d70372",
+      "formal_run": 46359511033,
+      "verified_at": "2026-11-30"
+    },
+    {
+      "commit": "be181a9d182491a5859fc1bf3ced99bc5aa86a8c",
+      "scope": "Mac typed EHOSTUNREACH error-chain matching and three-second retry; exact one-commit hbb_common error-cause propagation only",
+      "fully_integrated": true,
+      "release": "v1.5.15",
+      "source_commit": "b4fed2b41b1183604d01b5e0fc7d5cdcf9d70372",
+      "formal_run": 46359511033,
+      "verified_at": "2026-11-30"
     }
   ]
 }
