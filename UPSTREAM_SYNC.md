@@ -3,7 +3,7 @@
 上游：https://github.com/rustdesk/rustdesk ，跟踪 master 的新提交和正式发布。
 目标：https://github.com/akurtlua-lgtm/rustdesk-private-build 。
 
-源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。当前已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258；最近已观察正式版为 1.5.3（2026-11-09，UTC+8）。本仓库当前自建版本为 1.5.14，版本独立递增，不能被较低的官方版本号覆盖或降级。初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
+源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。当前已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258；最近已观察正式版为 1.5.3（2026-11-09，UTC+8）。本仓库当前自建版本为 1.5.15，版本独立递增，不能被较低的官方版本号覆盖或降级。初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
 
 ## 必须保留的行为
 
@@ -117,3 +117,16 @@ Linux验证环境补充：首次候选中的Rust测试源码已编译，但旧Ub
 2026-11-19，固定源码 `5d8a17ba9c85f279b857ccface5843292c882de3` 的候选 [44480941607](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/44480941607) 八任务成功、发布跳过；同源码经 PR #9 快进 main，[正式 44499127062](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/44499127062) 九任务全部成功。[v1.5.14](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/v1.5.14) 七个实际完整安装包、来源、大小、SHA256、实际日志隐私、更新元数据及 Ed25519 签名已独立核验，稳定 latest 指向该版本。原有账号过滤、严格 Key、原生回归和更新签名门禁均保留。
 
 本次完整采用 d40e1da 移动虚拟鼠标坐标修复，含对应 VM 回归；连续 integrated_commit 仍为 d46c7c52521a311d3ada8eeacd4f13b94e321258，其余 26 项 pending 不变。此前 1.5.13 段落描述的是该历史版本的范围，不代表当前状态。移动基础适配的现有路径变化和平台验收边界见 MOBILE_DEVELOPMENT.md。iOS 共享引擎、原生鸿蒙仍在独立草稿，不属于桌面正式版。后续移动签名脚本及本文档提交不是桌面 v1.5.14 的源码提交，不移动其标签、不重复构建同版本桌面包。
+
+
+## 1.5.15（构建83）独立兼容候选
+
+基于已发布1.5.14的main 5479b701e2b3ff3c1485a6a641373e8f7abfb3bd，仅回移以下独立范围：c50ae975省略sysinfo预设地址簿密码上传；104ef2a文件覆盖提示mtime按协议整秒比较（新增原生测试按目标测试模块位置适配）；5c680b4可配置空闲API心跳，默认仍15秒且范围15–300，切换API及时重发；f30effa锁定portable-pty/filedescriptor依赖到a181db18cbd59fc797ad5f34a06569de3dfab927（精确一提交，仅Windows ConPTY动态加载/调用约定）；be181a9的Mac EHOSTUNREACH错误链与快速重试，hbb_common仅从fae47e0到450cc1d（精确一提交，仅tcp/websocket错误原因保留）。没有引入新keyboard默认值或reg_recovery共享生命周期修改。
+
+新增Windows真实ConPTY加载、创建、resize、子进程退出/关闭回归；在private-build的Windows、Mac ARM和Ubuntu22原生步骤显式执行base包，保留现有root/clipboard/scrap/Intel新进程加密及七包发布门禁。自建账号HTTPS认证、rdoss_v1_信令过滤、严格Key、设备密码/人工授权/E2E、Mac空间/键鼠限制/签名加载/权限刷新与双确认签名升级保持。空闲API心跳不会作为原生远控账号ACL；设备端授权不依赖该API轮询。
+
+回归面：src/hbbs_http/sync.rs只改变敏感项省略及空闲心跳计时；libs/base/src/config/keys.rs只加对应键；libs/base/src/fs.rs只改变普通文件mtime等价提示，不改变resume元数据或文件协议；src/platform/macos.rs和src/rendezvous_mediator.rs只识别保留类型的EHOSTUNREACH并对Mac快速重试；src/server.rs只新增Windows test模块hook（发布运行路径不变）；依赖gitlink和锁定pin范围如上。其余修改只是一致版本号、必要测试执行行与文档。
+
+PR #3旧Windows剪贴板兼容风险不合入；PR #16其余草稿（特权DRM及62依赖提交、摄像头、共享IPC/默认键盘、Flutter构建供应链、其他平台交互）仍待各自验证，不把草稿清单整段视为已集成。手机开发分支/包、生产服务器/后台/密钥/防火墙/代理及本机应用权限不改。连续integrated_commit保持d46；本候选五个单提交只有正式七包、日志隐私、SHA256SUMS及独立Ed25519更新元数据全部核验后，才能另记部分/完整集成，不提前推进基线。
+
+构建与验收边界：候选必须先通过全部平台，publisher及原生Release上传按分支门禁跳过；同一经验证源码才能进入main，再执行完整正式构建。Windows x86未新增构建，不把x64 ConPTY回归称为32位实机验收；Mac仍未经Apple公证。真实跨版本安装、真实远控各类网络及物理DRM/摄像头不在单元测试结果声明中。

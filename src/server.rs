@@ -1059,3 +1059,7 @@ mod windows_gui_startup_tests {
         );
     }
 }
+
+#[cfg(all(windows, test))]
+#[path = "server/terminal_pty_tests.rs"]
+mod terminal_pty_tests;
