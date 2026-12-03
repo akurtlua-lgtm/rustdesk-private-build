@@ -2,11 +2,11 @@
   "upstream_repository": "rustdesk/rustdesk",
   "upstream_branch": "master",
   "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
-  "last_seen_commit": "e78e6ab0eeff817f3d429bb238ca72c8975c8210",
+  "last_seen_commit": "805b5a5a23b6a38fdd176ce0d1cd242c8053321b",
   "last_seen_stable_tag": "1.5.3",
   "last_seen_stable_published_at": "2026-11-09T09:43:52Z",
   "policy": "UPSTREAM_SYNC.md",
-  "checked_at": "2026-12-01",
+  "checked_at": "2026-12-03",
   "pending_commits": [
     "bec9853f0d91524cd03a5ed6a7ce98b8f6f63c21",
     "66992ab7378af5052fde486c00cbde6aaa613160",
@@ -77,7 +77,15 @@
     "38e00b622f6320d27e304fab794cb769d62392bb",
     "68bf4ebe582855f0277e3e641d6b8d0a16d96ac0",
     "83378374697ece67b0037371dbbba6a272b73583",
-    "e78e6ab0eeff817f3d429bb238ca72c8975c8210"
+    "e78e6ab0eeff817f3d429bb238ca72c8975c8210",
+    "a6b2dd99129b6fd6eab687e9a57f2cbe1ca7850f",
+    "621cace69651f9b4ad4651bc053ab484d2d96ed2",
+    "fbebada5bfd00fe688b2333b68c164aef808610e",
+    "4174b4cc6f899574b57ef565d47d1d73a9d14b73",
+    "8daa0ed0eebba61c3bcaca733e1098129d5f7fe6",
+    "8c6f1e2a1ad985c1a5aaac2d8ddab41a8ea7e456",
+    "8dd5ab43785d50d2c22fdb2d23140ae7b449640f",
+    "21c7bb71ceae4df18fdcf27e1c8b3f4939e45150"
   ],
   "partially_integrated_commits": [
     {
@@ -195,6 +203,15 @@
       "source_commit": "b4fed2b41b1183604d01b5e0fc7d5cdcf9d70372",
       "formal_run": 46359511033,
       "verified_at": "2026-11-30"
+    },
+    {
+      "commit": "805b5a5a23b6a38fdd176ce0d1cd242c8053321b",
+      "scope": "Clear the existing same-session waiting-for-image dialog before showing it again; single visible-behavior VM regression",
+      "fully_integrated": true,
+      "release": "v1.5.17",
+      "source_commit": "a2ea1f889fa7de78e61d24a254b14e09ab58380f",
+      "formal_run": 47029553281,
+      "verified_at": "2026-12-03"
     }
   ]
 }

@@ -1,10 +1,10 @@
 # 私有移动端发布与开发记录
 
-2026-12-01，1.5.16（构建84）已通过同源码桌面/移动兼容回归、main签名及实际Android虚拟机覆盖升级与系统授权启停验收。Android正式版为android-v1.5.16；iOS为ARM64模拟器开发包，原生OHOS为未签名开发HAP。当前下载、来源和验收限制见 [MOBILE_RELEASE_1.5.16.md](MOBILE_RELEASE_1.5.16.md)。桌面稳定最新版继续v1.5.15。共享默认关闭及开发包边界保持，新增iOS/OHOS共享仅查看，Android既有系统授权控制保留。
+2026-12-03，1.5.17（构建85）已通过同源码桌面/移动兼容回归、main签名及实际Android虚拟机覆盖升级与系统授权启停验收。Android正式版为android-v1.5.17；iOS为ARM64模拟器开发包，原生OHOS为未签名开发HAP。当前下载、来源、改动面和验收限制见 [MOBILE_RELEASE_1.5.17.md](MOBILE_RELEASE_1.5.17.md)。桌面稳定最新版为v1.5.17。共享默认关闭及开发包边界保持，新增iOS/OHOS共享仅查看，Android既有系统授权控制保留。
 
 ## 历史基础记录
 
-以下1.5.14、早期候选及“尚未接入”叙述按当时状态保留，当前结论以上段1.5.16发布记录为准。
+以下1.5.14、早期候选及“尚未接入”叙述按当时状态保留，当前结论以上段1.5.17发布记录为准。
 
 以下保留早期平台基础记录；新共享链路的当前候选边界见 IOS_SHARING_PROGRESS.md、IOS_CAPTURE_PROGRESS.md（独立采集分支）与 OHOS_SHARING_PROGRESS.md。Android 正式版已另行发布 android-v1.5.14；本文中的早期 unsigned/待发布描述不代表当前正式版状态。
 
