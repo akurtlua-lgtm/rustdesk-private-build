@@ -3,7 +3,7 @@
 上游：https://github.com/rustdesk/rustdesk ，跟踪 master 的新提交和正式发布。
 目标：https://github.com/akurtlua-lgtm/rustdesk-private-build 。
 
-源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。当前已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258；最近已观察正式版为 1.5.3（2026-11-09，UTC+8）。本仓库当前移动源码及Android正式版为 1.5.16（构建84），桌面稳定最新版仍为 1.5.15；版本独立递增，不能被较低的官方版本号覆盖或降级。初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
+源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。当前已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258；最近已观察正式版为 1.5.3（2026-11-09，UTC+8）。本仓库当前候选源码为 1.5.17（构建85），已发布桌面稳定版仍为 1.5.15、Android正式版为1.5.16；版本独立递增，不能被较低的官方版本号覆盖或降级。初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
 
 ## 必须保留的行为
 
@@ -148,3 +148,14 @@ PR #3旧Windows剪贴板兼容风险不合入；PR #16其余草稿（特权DRM�
 拥有者另行授权的PR #17已按同一源码dca64c21c907c55062fab0ac910438c09a6b0c4f合入main，移动1.5.16+84发布和全部必要兼容门禁完成。Android正式版、iOS模拟器开发预览及OHOS未签名开发预览分别发布，实际载荷、main签名、日志隐私、4KB/16KB覆盖升级与正常系统授权启停及发布API摘要已核验；详细证据与限制见MOBILE_RELEASE_1.5.16.md。桌面latest仍v1.5.15，未重建同版或移动标签，生产服务和本机应用/权限/代理未变。此后提交仅为文档和观察基线元数据。
 
 上游459b4141ee9173583f91029ef039783416db411c到e78e6ab0eeff817f3d429bb238ca72c8975c8210新增七项，官方正式版仍1.5.3。精确范围、Unix IPC/输入/工具栏兼容关注点及rdev15提交历史/三文件净差异见UPSTREAM_REVIEW_20261201.md。无子模块指针变化；该七项没有集成或触发重复构建，现有草稿PR #16承接审查，PR #3旧剪贴板风险保持。last_seen仅推进观察点，pending由63增加到70；连续integrated_commit仍为d46c7c52521a311d3ada8eeacd4f13b94e321258，已完成和部分集成记录原样保留。
+
+
+## 2026-12-03 独立等待画面弹窗修复候选
+
+仅准备上游805b5a5a23b6a38fdd176ce0d1cd242c8053321b的最小修复：重复显示同一会话等待画面提示前，按既有tag清理旧提示，避免旧overlay从管理表丢失后不能关闭。唯一运行改动位于flutter/lib/models/model.dart::showConnectedWaitingForImage；复用既有clearWaitingForImage，不增加状态、计时器、缓存或新的权限/连接入口。首次提示仍走原构建和回调路径，其他会话/账号/安全提示不被清理。
+
+唯一新增行为回归覆盖重复提示后dismissAll不残留文字。本机仅执行ARM Flutter3.44.9，在独立测试checkout使用现有3.44构建适配和同FFI定义的已核验main桥接产物；原实现出现一个残留文字而失败，修复后通过。没有在本地运行Rust桥接代码生成器；测试profile改动不进入候选。仍需源码独立审查与private-build全平台候选通过后，才允许同源码进入main正式构建；此前既有正式版、标签、签名信任与已集成基线保持。
+
+从此前观察e78e6ab到805b5a5共九个新提交。其余八项不混入：17条西语修改均改写现有非空译文，受维护规则限制；RISC-V及Linux ARM AppImage超出现有七包目标；侧栏重构涉及地址簿/设备列表与布局持久状态；Linux透明窗口伴随desktop_multi_window精确两提交/一文件变化，需另行原生兼容检查；Mac惰性剪贴板修复须独立真实provider/复制与隐私回归；中间一次依赖bump/revert按最终净差异审查，不标为整段已集成。原PR #3风险和PR #16待审范围保留。本候选不更新任何移动安装包，不部署服务器/后台，不改密钥、防火墙、代理或本机应用/权限。
+
+除上述一个Dart调用及其单一VM回归外，既有文件只同步Cargo/lock/portable、Flutter、两RPM、四个私有工作流及OHOS内部版本至1.5.17/85，保持各构建入口一致；不触发手机工作流，不引入RISC-V或Linux ARM新包。所有原生Key/账号、加密初始化、Mac/输入/权限、Linux uinput/PipeWire、签名加载、双确认升级及最终完整七包/Ed25519校验门禁原样保留。连续integrated_commit及部分集成记录只有正式发布成功后才作逐项记录，不提前把本候选算作已发布。
