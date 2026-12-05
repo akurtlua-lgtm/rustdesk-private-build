@@ -2,11 +2,11 @@
   "upstream_repository": "rustdesk/rustdesk",
   "upstream_branch": "master",
   "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
-  "last_seen_commit": "40e3672a9d4d33d6db1b55bdb251a392c9085cfa",
+  "last_seen_commit": "57d312404eb3ce367be918230d3f6de96cfd9009",
   "last_seen_stable_tag": "1.5.3",
   "last_seen_stable_published_at": "2026-11-09T09:43:52Z",
   "policy": "UPSTREAM_SYNC.md",
-  "checked_at": "2026-12-04",
+  "checked_at": "2026-12-05",
   "pending_commits": [
     "bec9853f0d91524cd03a5ed6a7ce98b8f6f63c21",
     "66992ab7378af5052fde486c00cbde6aaa613160",
@@ -88,8 +88,16 @@
     "21c7bb71ceae4df18fdcf27e1c8b3f4939e45150",
     "f705ebeb8d258a5e4ea7a79ba91586ee512e44a3",
     "8522f17a7a624a203896bbbfda1cea5f05dde341",
-    "9cbafa5f0ed325aa15559db5c63b1edbae32de4e",
-    "40e3672a9d4d33d6db1b55bdb251a392c9085cfa"
+    "40e3672a9d4d33d6db1b55bdb251a392c9085cfa",
+    "711d026151b8668f509884a585a9f0fe3e8ea2f4",
+    "f50d282872a9b786fa28e2127388e9676541a9ca",
+    "b67c5279f9a1eab143da2aeccb0c8d5eeb9511de",
+    "26f17dff053f64ca9ec178bb44cea6c4f3626154",
+    "ae717917e2116b1d8a921ca0cdc68e0c32eaa408",
+    "ecf60f961ec89c1d293bda71f388bf8e4ca4a5fb",
+    "0f65927e914926571774a5773acc1f61029a8745",
+    "5499dafec8978dd0afa8a50b4eb17de905372a3d",
+    "57d312404eb3ce367be918230d3f6de96cfd9009"
   ],
   "partially_integrated_commits": [
     {
@@ -216,6 +224,46 @@
       "source_commit": "a2ea1f889fa7de78e61d24a254b14e09ab58380f",
       "formal_run": 47029553281,
       "verified_at": "2026-12-03"
+    },
+    {
+      "commit": "9cbafa5f0ed325aa15559db5c63b1edbae32de4e",
+      "scope": "Telegram Debug redacts both token fields; existing send/configuration paths use strict TLS, URL-free errors and no invalid-certificate retry, adapted without new runtime or FFI changes; three focused tests passed on four desktop targets",
+      "fully_integrated": true,
+      "release": "v1.5.18",
+      "source_commit": "cd88e74fda865a169474d43d9ec65c887699ef82",
+      "formal_run": 47471865688,
+      "mobile_main_run": 47480080954,
+      "verified_at": "2026-12-05"
+    },
+    {
+      "commit": "711d026151b8668f509884a585a9f0fe3e8ea2f4",
+      "scope": "Disable persisted checkout credentials in retained bridge/private-build workflows; all 24 retained checkouts and actual applicable job logs verified",
+      "fully_integrated": false,
+      "remaining_files": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/flutter-build.yml",
+        ".github/workflows/playground.yml"
+      ],
+      "remaining_reason": "Removed official workflows are intentionally not restored; applicable retained private workflows are adapted. Do not reapply the completed scope or claim the whole upstream commit.",
+      "release": "v1.5.18",
+      "source_commit": "cd88e74fda865a169474d43d9ec65c887699ef82",
+      "formal_run": 47471865688,
+      "mobile_main_run": 47480080954,
+      "verified_at": "2026-12-05"
+    },
+    {
+      "commit": "f50d282872a9b786fa28e2127388e9676541a9ca",
+      "scope": "Exact upstream signing requirements blob and private Windows signing installation with only-binary/require-hashes; five actual wheel digests verified",
+      "fully_integrated": false,
+      "remaining_files": [
+        ".github/workflows/flutter-build.yml"
+      ],
+      "remaining_reason": "The removed official build workflow is not restored; only its maintained private signing equivalent and exact requirements file are adopted. Keep the remaining upstream scope pending.",
+      "release": "v1.5.18",
+      "source_commit": "cd88e74fda865a169474d43d9ec65c887699ef82",
+      "formal_run": 47471865688,
+      "mobile_main_run": 47480080954,
+      "verified_at": "2026-12-05"
     }
   ]
 }

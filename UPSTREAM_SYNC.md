@@ -3,7 +3,7 @@
 上游：https://github.com/rustdesk/rustdesk ，跟踪 master 的新提交和正式发布。
 目标：https://github.com/akurtlua-lgtm/rustdesk-private-build 。
 
-源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。当前已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258；最近已观察正式版为 1.5.3（2026-11-09，UTC+8）。本仓库已发布桌面稳定版和Android正式版均为 1.5.17（构建85），iOS模拟器及OHOS未签名开发预览也同步到1.5.17；版本独立递增，不能被较低的官方版本号覆盖或降级。初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
+源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。当前已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258；最近已观察正式版为 1.5.3（2026-11-09，UTC+8）。本仓库已发布桌面稳定版和Android正式版均为 1.5.18（构建86），iOS模拟器及OHOS未签名开发预览也同步到1.5.18；版本独立递增，不能被较低的官方版本号覆盖或降级。初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
 
 ## 必须保留的行为
 
@@ -186,3 +186,16 @@ Telegram适配保留get_chatid_telegram、verify_bot和FFI的既有签名、同�
 所有保留工作流的checkout关闭persist-credentials；不恢复已删除的官方ci/flutter-build/playground流程，不改变发布权限与仅main可发布的门禁。res/job.py原有签名步骤改为安装上游同blob的五个hash锁定wheel，独立Ed25519更新签名seed仍只进入main最终发布任务。Mac Intel额外执行新Telegram原生测试并核对三个确切测试名，现有Linux/Windows/Mac ARM完整根测试及所有旧门禁保持。五个真实wheel已下载校验摘要；本地4项发布门禁和13项手机配置测试通过，YAML解析和每个保留checkout的凭据策略验证通过；这不等于原生或平台构建通过。
 
 回归面仅src/auth_2fa.rs的Debug输出与Telegram传输、src/common.rs::post_request的特定两端点薄分流；配置存储、FFI/协议签名及其他调用者不变。其他文件仅现有CI安全输入/必要测试命令、一致版本/构建号和本文档。桌面七包及Android/iOS模拟器/OHOS既有渠道全部须同源验证，手机仍手动安装，新增iOS/OHOS共享保持默认关闭/仅查看/系统授权与停止撤销。其余新上游九项范围见UPSTREAM_REVIEW_20261205.md；旧Windows隐私、rustls、cpal和剪贴板/IPC/默认键盘范围不混入，本机Intel组件不执行，生产服务/后台/密钥/防火墙/代理/本机应用权限不改。
+
+
+## 已完成桌面与手机安全同步：1.5.18（构建86）
+
+2026-12-05，固定源码 `cd88e74fda865a169474d43d9ec65c887699ef82` 的四项候选、完整七包和实际日志均通过，两项独立源码审查及两项独立合并就绪审查PASS，同一提交经[PR #20](https://github.com/akurtlua-lgtm/rustdesk-private-build/pull/20)非强制快进main。只采用9cbafa5的Telegram令牌Debug/URL脱敏与严格证书、无降级请求兼容适配，以及711d026/f50d282在保留私有工作流的凭据/签名依赖硬化；不引入新的运行环境或改变同步/FFI入口，不移动生产依赖或子模块。
+
+[正式47471865688](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/47471865688)九任务成功，桌面[v1.5.18](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/v1.5.18)为stable/latest，release470005237。七个实际载荷、四个原始ZIP的API摘要/大小、CRC/包格式、完整原生回归和日志隐私通过，SHA256SUMS/API/独立Ed25519更新元数据及.sig逐项匹配。随后[手机main47480080954](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/47480080954)六任务成功。安卓持久证书与v1/v2/v3、同run签名外载荷、iOS实际ZIP及来源绑定通过；真实签名17+85在专用ARM API37的4KB/16KB模拟器覆盖升级至18+86保持UID/首次安装时间并存活15秒，16KB正常系统授权后启动并停止投影，辅助功能未自动启用。API37活动dump的诊断异常保留说明，不称为帧传输或真机/WAN验收。
+
+[Android正式](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/android-v1.5.18)release470058370、[iOS模拟器预览](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/mobile-preview-v1.5.18)470050131、[OHOS未签名预览](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/ohos-preview-v1.5.18)470058745均独立读回所有资产摘要/大小和固定源码标签，桌面latest保持。OHOS沿用同源候选47462440852原始HAP，不冒称main重建。两个手机发布器完成前main保持包源码；两台自有模拟器及空的私有ADB5041已关闭，未使用真机或默认5037。详见MOBILE_RELEASE_1.5.18.md。
+
+回归面仅`src/auth_2fa.rs`的Telegram Debug/请求和`src/common.rs`的三行同路径分流；其它HTTP路径保持既有实现。工作流只改适用凭据、签名依赖、Intel三个测试的明确执行及版本元数据；Cargo仅将两个已锁定包声明为直接测试依赖。其余既有文件只同步版本或记录候选范围。账号/设备资料隔离及撤销、rdoss过滤、严格Key/设备端授权/E2E、Mac定制、权限刷新、签名加载、双确认签名更新和手机系统授权/仅查看边界保持。
+
+只有完整发布验收后才更新基线：9cbafa5记为兼容适配完成，711/f50只记保留私有流程已采用，已删除官方流程不恢复，fully_integrated=false并继续pending。此前13条记录逐字保留，现16条集成/部分记录；pending90=此前82减9cb一项加新观察九项，PR #16承接64项新增及26项旧范围，PR #3旧剪贴板风险继续排除。连续integrated_commit仍d46，观察点到57d3124，不称整段master已集成。此后仅文档/基线记录，不移动上述源码标签或重建同版。
