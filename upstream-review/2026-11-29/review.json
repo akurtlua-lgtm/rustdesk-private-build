@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-11-29",
+  "base_main": "5479b701e2b3ff3c1485a6a641373e8f7abfb3bd",
+  "previous_observed": "104ef2a86505ba4988dd7dca040aa92de49ab139",
+  "observed_head": "1210eb292c7b91b2435b7f53b5e4ae57a3805cca",
+  "total_new_since_target_last_seen": 34,
+  "new_commits": [
+    {
+      "sha": "f30effa2987c20fa24748c926a004ceb035d7f1b",
+      "parents": [
+        "104ef2a86505ba4988dd7dca040aa92de49ab139"
+      ],
+      "title": "fix(terminal): bump portable-pty so 32-bit Windows calls ConPTY as stdcall (#17302)",
+      "url": "https://github.com/rustdesk/rustdesk/commit/f30effa2987c20fa24748c926a004ceb035d7f1b",
+      "files": [
+        "Cargo.lock"
+      ],
+      "patch": "upstream-review/2026-11-29/portable-pty-stdcall-lock.patch",
+      "source_hunks_unchanged": true,
+      "sha256": "40da1ecce82ab14cf55a69d85af95747772e322c7982862654763fbb588fc6b4",
+      "apply_check_passed": true
+    },
+    {
+      "sha": "1210eb292c7b91b2435b7f53b5e4ae57a3805cca",
+      "parents": [
+        "f30effa2987c20fa24748c926a004ceb035d7f1b"
+      ],
+      "title": "fix(android): list interfaces without RTM_GETLINK (#17303)",
+      "url": "https://github.com/rustdesk/rustdesk/commit/1210eb292c7b91b2435b7f53b5e4ae57a3805cca",
+      "files": [
+        "src/platform/android_ifaddrs.c"
+      ]
+    }
+  ],
+  "submodule_changes": [],
+  "dependency_changes": [
+    {
+      "repository": "rustdesk-org/wezterm",
+      "old": "80174f8009f41565f0fa8c66dab90d4f9211ae16",
+      "new": "a181db18cbd59fc797ad5f34a06569de3dfab927",
+      "total_commits": 1,
+      "packages": [
+        "filedescriptor 0.8.2",
+        "portable-pty 0.8.1"
+      ],
+      "commits": [
+        {
+          "sha": "a181db18cbd59fc797ad5f34a06569de3dfab927",
+          "title": "fix(pty,win): call ConPTY functions with the stdcall ABI"
+        }
+      ],
+      "files": [
+        "pty/src/win/psuedocon.rs"
+      ],
+      "source_compare_sha256": "0add8e4123e0e1d4c631be88ec660ca86cad7ef78698fdacd5629ca565c99d46",
+      "adopted": false
+    }
+  ],
+  "upstream_stable": "1.5.3",
+  "stable_release": "v1.5.14",
+  "version": "1.5.14+82",
+  "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
+  "pending_scopes_in_main": 26,
+  "runtime_source_changed": false,
+  "patches_applied": false,
+  "native_tests_executed": false,
+  "workflow_dispatched": false,
+  "release_created": false,
+  "baseline_advanced": false,
+  "production_changed": false,
+  "decision": "hold stable; Windows dependency needs native loader/terminal verification; Android runtime update outside desktop automation scope"
+}
