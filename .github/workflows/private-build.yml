@@ -34,7 +34,7 @@ env:
   FLUTTER_MACOS_ARM_VERSION: "3.44.9"
   # for arm64 linux because official Dart SDK does not work
   FLUTTER_ELINUX_VERSION: "3.16.9"
-  TAG_NAME: "v1.5.17"
+  TAG_NAME: "v1.5.18"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
   # vcpkg version: 2026.07.29
   # If we change the `VCPKG COMMIT_ID`, please remember:
@@ -45,7 +45,7 @@ env:
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
   VCPKG_CMAKE_VERSION: "4.3.0"
   ARMV7_VCPKG_COMMIT_ID: "6f29f12e82a8293156836ad81cc9bf5af41fe836" # 2025.01.13, got "/opt/artifacts/vcpkg/vcpkg: No such file or directory" with latest version
-  VERSION: "1.5.17"
+  VERSION: "1.5.18"
   NDK_VERSION: "r28c"
   #signing keys env variable checks
   ANDROID_SIGNING_KEY: "${{ secrets.ANDROID_SIGNING_KEY }}"
@@ -59,6 +59,8 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
@@ -126,6 +128,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
       - name: Restore bridge files
@@ -351,7 +354,7 @@ jobs:
         if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
         shell: bash
         run: |
-          pip3 install requests argparse
+          pip3 install --only-binary=:all: --require-hashes -r .github/requirements/sign-files.txt
           BASE_URL=${{ env.SIGN_BASE_URL }} SECRET_KEY=${{ secrets.SIGN_SECRET_KEY }} python3 res/job.py sign_files ./rustdesk/
 
       - name: Verify Windows Flutter version
@@ -586,6 +589,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
       - name: Import the codesign cert
@@ -775,6 +779,16 @@ jobs:
           cargo test --locked --release --lib --features "$FEATURES" sodium_startup_tests | tee "$RUNNER_TEMP/sodium-startup-tests.log"
           grep -F 'initialized_entries_preserve_authentication ... ok' "$RUNNER_TEMP/sodium-startup-tests.log"
 
+      - name: Verify Intel Telegram request security
+        if: matrix.job.arch == 'x86_64'
+        run: |
+          set -o pipefail
+          FEATURES=$(./build.py --flutter --hwcodec --unix-file-copy-paste ${{ matrix.job.extra-build-args }} --print-features)
+          cargo test --locked --release --lib --features "$FEATURES" auth_2fa::tests:: | tee "$RUNNER_TEMP/telegram-security-tests.log"
+          grep -F 'telegram_bot_debug_redacts_both_token_fields ... ok' "$RUNNER_TEMP/telegram-security-tests.log"
+          grep -F 'telegram_request_selection_preserves_other_http_paths ... ok' "$RUNNER_TEMP/telegram-security-tests.log"
+          grep -F 'telegram_request_has_no_tls_fallback_and_hides_the_token ... ok' "$RUNNER_TEMP/telegram-security-tests.log"
+
       - name: Ad-hoc sign and smoke test macOS app
         if: env.UPLOAD_ARTIFACT == 'true'
         run: |
@@ -900,6 +914,7 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          persist-credentials: false
           submodules: recursive
 
       - name: Set Swap Space
@@ -1224,6 +1239,8 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'

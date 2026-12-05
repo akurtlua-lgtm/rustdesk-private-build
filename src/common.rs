@@ -1646,6 +1646,9 @@ where
 /// - 4xx responses are returned as-is (server is reachable, business logic error).
 /// - If fallback also fails, returns the original HTTP result (text or error).
 pub async fn post_request(url: String, body: String, header: &str) -> ResultType<String> {
+    if crate::auth_2fa::is_telegram_request(&url, header) {
+        return crate::auth_2fa::post_telegram(url, body).await;
+    }
     with_tcp_proxy_fallback(
         &url,
         "POST",

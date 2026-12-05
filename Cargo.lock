@@ -7060,7 +7060,7 @@ dependencies = [
 
 [[package]]
 name = "rustdesk"
-version = "1.5.17"
+version = "1.5.18"
 dependencies = [
  "android-wakelock",
  "android_logger",
@@ -7127,6 +7127,7 @@ dependencies = [
  "piet-coregraphics",
  "portable-pty",
  "qrcode-generator",
+ "rcgen",
  "rdev",
  "remote_printer",
  "repng",
@@ -7154,6 +7155,7 @@ dependencies = [
  "termios 0.3.3",
  "tiny-skia",
  "tokio",
+ "tokio-rustls",
  "totp-rs",
  "tray-icon",
  "ttf-parser",
@@ -7178,7 +7180,7 @@ dependencies = [
 
 [[package]]
 name = "rustdesk-portable-packer"
-version = "1.5.17"
+version = "1.5.18"
 dependencies = [
  "brotli",
  "dirs 5.0.1",

@@ -175,3 +175,14 @@ PR #3旧Windows剪贴板兼容风险不合入；PR #16其余草稿（特权DRM�
 已观察805b5a5到40e3672的四提交/四净文件：Windows隐私显示崩溃恢复、rustls0.23.46、Telegram可选2FA令牌脱敏/禁TLS降级、Mac ScreenCaptureKit音频Drop停止。Windows两个文件的原始补丁干运行失败；Telegram原补丁在普通helper显式创建运行时，不符合现有项目约束，手机共享启动入口例外不扩大。rustls精确223历史提交/125净文件与cpal三历史提交/一净文件已记录，但未进行新依赖原生兼容验证，不能直接移动lock或覆盖源码。详见[UPSTREAM_REVIEW_20261204.md](UPSTREAM_REVIEW_20261204.md)。
 
 四项均未应用、未构建或发布；桌面与手机渠道继续1.5.17+85，之前同源发布及805集成记录保留。仅更新观察点40e3672和pending82，连续d46及原13条集成/部分集成记录不变。PR #16承接56项新增及26项旧范围的草稿审查，PR #3旧剪贴板兼容风险不合入。现有权限/加密、确认式签名升级、手机系统授权和开发分发限制保持；不改服务器、后台、密钥、防火墙、代理、本机应用/权限，不重复构建已知待审候选。
+
+
+## 2026-12-05 独立安全候选：1.5.18（构建86）
+
+当前正式渠道仍1.5.17+85。基于main f1ba484a5e14ad9fea96be3d14938b4e83af036e，仅准备三项安全范围：上游9cbafa5的Telegram令牌Debug脱敏/严格TLS请求、711d026的checkout凭据不持久化、f50d282的签名步骤hash锁定依赖。候选和正式同源全平台门禁完成前，不标为已发布或更新已集成基线。
+
+Telegram适配保留get_chatid_telegram、verify_bot和FFI的既有签名、同步包装器/线程与原运行环境；只在共用post_request增加固定Telegram两端点、空header的薄入口，送入auth_2fa模块中的严格Rustls单次请求并对错误去URL。其他HTTP/TCP回退调用者继续原路径，不新建或嵌套运行时。设备密码/人工授权、TOTP、严格Key、rdoss_v1_过滤、账号隔离及端到端加密不变。三项原生回归覆盖Debug两token字段、请求范围，以及真实临时自签名证书拒绝/URL脱敏/单次连接；测试密钥仅内存生成，不写入源码或日志。rcgen0.13.2和tokio-rustls0.26.0仅作为已有锁定包的直接测试依赖，不增加生产依赖或升级包版本。
+
+所有保留工作流的checkout关闭persist-credentials；不恢复已删除的官方ci/flutter-build/playground流程，不改变发布权限与仅main可发布的门禁。res/job.py原有签名步骤改为安装上游同blob的五个hash锁定wheel，独立Ed25519更新签名seed仍只进入main最终发布任务。Mac Intel额外执行新Telegram原生测试并核对三个确切测试名，现有Linux/Windows/Mac ARM完整根测试及所有旧门禁保持。五个真实wheel已下载校验摘要；本地4项发布门禁和13项手机配置测试通过，YAML解析和每个保留checkout的凭据策略验证通过；这不等于原生或平台构建通过。
+
+回归面仅src/auth_2fa.rs的Debug输出与Telegram传输、src/common.rs::post_request的特定两端点薄分流；配置存储、FFI/协议签名及其他调用者不变。其他文件仅现有CI安全输入/必要测试命令、一致版本/构建号和本文档。桌面七包及Android/iOS模拟器/OHOS既有渠道全部须同源验证，手机仍手动安装，新增iOS/OHOS共享保持默认关闭/仅查看/系统授权与停止撤销。其余新上游九项范围见UPSTREAM_REVIEW_20261205.md；旧Windows隐私、rustls、cpal和剪贴板/IPC/默认键盘范围不混入，本机Intel组件不执行，生产服务/后台/密钥/防火墙/代理/本机应用权限不改。

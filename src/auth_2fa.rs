@@ -111,12 +111,22 @@ pub fn get_2fa(raw: Option<String>) -> Option<TOTP> {
         .unwrap_or_default()
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Clone, Default, Serialize, Deserialize)]
 pub struct TelegramBot {
     #[serde(skip)]
     pub token_str: String,
     pub token: Vec<u8>,
     pub chat_id: String,
+}
+
+impl std::fmt::Debug for TelegramBot {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("TelegramBot")
+            .field("token_str", &"[redacted]")
+            .field("token", &"[redacted]")
+            .field("chat_id", &self.chat_id)
+            .finish()
+    }
 }
 
 impl TelegramBot {
@@ -152,6 +162,29 @@ impl TelegramBot {
         }
         bail!("decrypt_vec_or_original telegram bot token failed")
     }
+}
+
+pub(crate) fn is_telegram_request(url: &str, header: &str) -> bool {
+    header.is_empty()
+        && url.starts_with("https://api.telegram.org/bot")
+        && (url.ends_with("/sendMessage") || url.ends_with("/getUpdates"))
+}
+
+// The bot token is in the URL: reject invalid certificates without retries and omit URLs from errors.
+pub(crate) async fn post_telegram(url: String, body: String) -> ResultType<String> {
+    let response =
+        crate::hbbs_http::create_http_client_async(hbb_common::tls::TlsType::Rustls, false)
+            .post(url)
+            .header("Content-Type", "application/json")
+            .body(body)
+            .timeout(std::time::Duration::from_secs(12))
+            .send()
+            .await
+            .map_err(|error| anyhow!("{:?}", error.without_url()))?;
+    response
+        .text()
+        .await
+        .map_err(|error| anyhow!("{:?}", error.without_url()))
 }
 
 // https://gist.github.com/dideler/85de4d64f66c1966788c1b2304b9caf1
@@ -201,4 +234,93 @@ pub fn get_chatid_telegram(bot_token: &str) -> ResultType<Option<String>> {
     }
 
     Ok(chat_id)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{is_telegram_request, post_telegram, TelegramBot};
+    use hbb_common::tokio::{
+        self,
+        io::{AsyncReadExt, AsyncWriteExt},
+        net::TcpListener,
+    };
+    use std::sync::{
+        atomic::{AtomicUsize, Ordering},
+        Arc,
+    };
+
+    #[test]
+    fn telegram_bot_debug_redacts_both_token_fields() {
+        let bot = TelegramBot {
+            token_str: "test-telegram-token".to_owned(),
+            token: vec![17, 29, 43],
+            chat_id: "test-chat".to_owned(),
+        };
+        let debug = format!("{bot:?}");
+        assert!(!debug.contains(&bot.token_str));
+        assert!(!debug.contains(&format!("{:?}", bot.token)));
+        assert!(debug.contains(&bot.chat_id));
+    }
+
+    #[test]
+    fn telegram_request_selection_preserves_other_http_paths() {
+        let send = "https://api.telegram.org/bottest-token/sendMessage";
+        let updates = "https://api.telegram.org/bottest-token/getUpdates";
+        assert!(is_telegram_request(send, "") && is_telegram_request(updates, ""));
+        assert!(!is_telegram_request(
+            "https://api.telegram.org.evil/getUpdates",
+            ""
+        ));
+        assert!(!is_telegram_request(
+            updates,
+            "Authorization: Bearer example"
+        ));
+    }
+
+    #[tokio::test]
+    async fn telegram_request_has_no_tls_fallback_and_hides_the_token() {
+        use tokio_rustls::{
+            rustls::{pki_types::PrivateKeyDer, ServerConfig},
+            TlsAcceptor,
+        };
+
+        let identity = rcgen::generate_simple_self_signed(vec!["127.0.0.1".to_owned()]).unwrap();
+        let key = PrivateKeyDer::try_from(identity.key_pair.serialize_der()).unwrap();
+        let config = ServerConfig::builder()
+            .with_no_client_auth()
+            .with_single_cert(vec![identity.cert.der().clone()], key)
+            .unwrap();
+        let acceptor = TlsAcceptor::from(Arc::new(config));
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let attempts = Arc::new(AtomicUsize::new(0));
+        let counter = attempts.clone();
+        tokio::spawn(async move {
+            while let Ok((stream, _)) = listener.accept().await {
+                counter.fetch_add(1, Ordering::SeqCst);
+                if let Ok(mut stream) = acceptor.accept(stream).await {
+                    let mut request = [0u8; 1024];
+                    stream.read(&mut request).await.unwrap();
+                    stream
+                        .write_all(
+                            b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}",
+                        )
+                        .await
+                        .unwrap();
+                }
+            }
+        });
+        let token = "123456:test-telegram-token";
+        let url = format!("https://127.0.0.1:{port}/bot{token}/sendMessage");
+        let error = post_telegram(url, String::new()).await.unwrap_err();
+        assert!(!error.to_string().contains(token), "{error}");
+        assert!(
+            error
+                .to_string()
+                .to_ascii_lowercase()
+                .contains("certificate"),
+            "{error}"
+        );
+        assert_eq!(attempts.load(Ordering::SeqCst), 1);
+    }
 }

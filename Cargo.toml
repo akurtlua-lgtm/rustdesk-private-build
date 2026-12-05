@@ -1,6 +1,6 @@
 [package]
 name = "rustdesk"
-version = "1.5.17"
+version = "1.5.18"
 authors = ["rustdesk <info@rustdesk.com>"]
 edition = "2021"
 build= "build.rs"
@@ -281,6 +281,8 @@ hbb_common = { path = "libs/hbb_common" }
 os-version = "0.2"
 
 [dev-dependencies]
+rcgen = "=0.13.2"
+tokio-rustls = { version = "=0.26.0", default-features = false, features = ["ring"] }
 libsodium-sys = "0.2.7"
 hound = "3.5"
 docopt = "1.1"
