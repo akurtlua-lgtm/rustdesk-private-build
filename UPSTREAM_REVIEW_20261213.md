@@ -14,11 +14,15 @@ Release observation is separate from source integration.
 
 ## Selected candidate scope
 
-Only `634e41c450d33aee1cac6ce7013d685f89b33263`: do not construct a reactive close-button observer for a nonclosable connection-manager dropdown row.
+`634e41c450d33aee1cac6ce7013d685f89b33263`: do not construct a reactive close-button observer for a nonclosable connection-manager dropdown row.
 The one added collection-if in `flutter/lib/desktop/widgets/tabbar_widget.dart` keeps the existing observer body, callbacks, selection and closable-row behavior unchanged. It avoids a GetX observer with no observable read on nonclosable rows.
 The exact upstream 35-line visible-behavior regression is added at `flutter/test/cm_tab_dropdown_test.dart`.
-No new state, lifecycle, dependency, FFI, Tokio runtime, protocol, device authorization or native remote-control ACL is introduced.
+No new state, lifecycle, Rust/Flutter application dependency, FFI, Tokio runtime, protocol, device authorization or native remote-control ACL is introduced.
 All maintained desktop/mobile version locations advance together to 1.5.19+87.
+
+Also adapt `5a22fc24c1a6ad0112ada72a3c8d899a8bca211c` only to the maintained private Windows workflow: ensure unzip is available before installing Flutter. Initial Windows job150949852297 proves unzip was missing, SDK extraction failed, and the next step could not find flutter; native tests did not run. The upstream eight-line prerequisite block is added before the unchanged Flutter action, with no runtime/dependency/feature or publication-gate changes.
+The deleted official workflow is not restored. This is partial adoption of the applicable private equivalent; keep the upstream item pending for its absent official-file scope.
+Initial source158ccde13da358f02ed05d038056068e1c68f4c0 results are retained separately and cannot certify the revised source. After review, stop superseded candidate runs and execute one complete same-source matrix.
 
 ## Remaining observations (not applied or compatibility-approved)
 
@@ -46,7 +50,7 @@ All maintained desktop/mobile version locations advance together to 1.5.19+87.
 - `31eebef34c190c902d29ebefe48e15be4f1015b8`: perf(linux): cache the display server behind get_error (#17547)
 - `8a9417231c921530d75dc7426c44077c27629ced`: fix(macos): restore the main window on a display above the primary one (#17554)
 - `64031c98c18d72e9cd6f1be7cfa22dae2ebd2234`: ci: name the universal Android APK artifact explicitly (#17561)
-- `5a22fc24c1a6ad0112ada72a3c8d899a8bca211c`: ci: make unzip available before installing Flutter on Windows (#17560)
+- `5a22fc24c1a6ad0112ada72a3c8d899a8bca211c`: ci: make unzip available before installing Flutter on Windows (#17560) — private prerequisite selected above; absent official-file scope remains pending.
 - `4029d3d220b72f4c635b5061a8aae55323f7197b`: fix(mobile): keep the virtual mouse wheel and buttons inside the safe area (#17537)
 - `f73f58cc0a51b979a4b544f5a3dcb577add5651d`: ci: stop installing Homebrew LLVM for macOS builds
 - `af2fb02c42dbdee2fb350e50a6cde035063d7386`: ci: remove the unused playground workflow
@@ -60,17 +64,17 @@ Linux logind/uinput revocation requires seat/session/greeter/closing behavior an
 Wayland mapping, Linux image clipboard, Mac Caps Lock/window restoration, peer geometry, mobile safe-area layout and optional hidden menus remain separate behavioral scopes. Their new tests are not claimed to pass here.
 The Windows format-string patch affects the virtual-display controller C source; this candidate does not rebuild or claim to harden that separate DLL.
 The dependency commit changes four exact registry packages (openssl 0.10.68→0.10.78, openssl-sys 0.9.104→0.9.114, zstd-safe 7.1.0→7.4.2, zstd-sys 2.0.11+zstd.1.5.6→2.2.0+zstd.1.6.0). These upgrades require dependency/native/ABI compatibility review; no vulnerability exploitation is asserted.
-Upstream policy, translations, official version, deleted/foreign workflows, Web/RISC-V or extra architectures are not adopted.
+Upstream policy, translations, official version, deleted/foreign workflows, Web/RISC-V or extra architectures are not adopted. The only CI adaptation is the required unzip prerequisite in the existing private Windows workflow.
 
 ## Gates, preserved boundaries and regression surface
 
 This file describes a candidate, not a released version. Existing .github/upstream-baseline.json stays byte-identical until complete formal publication.
-Pending source is not counted as integrated. After success, only the selected commit may be marked complete; continuous d46 and all 16 prior records must remain.
+Pending source is not counted as integrated. After success, only634e41c may be marked complete and5a22fc2 recorded as applicable private-workflow partial adoption; continuous d46 and all16 prior records must remain.
 PR #3 and unrelated PR #16 scopes are excluded.
 Run two independent source reviews, candidate desktop seven-package/native/Dart/security/privacy gates, Android/iOS simulator/OHOS native sharing/crypto gates, then the exact-source main desktop formal build and independent Ed25519 package/metadata verification.
 Keep main at package source until main mobile persistent signing, same-run payload checks, owned ARM4K/16K 1.5.18→1.5.19 upgrade and normal system-consent/start/stop gates plus both phone publishers finish.
 
-Only existing runtime file changed is `flutter/lib/desktop/widgets/tabbar_widget.dart`, specifically nonclosable rows in the existing dropdown. Other existing modified files contain consistent version metadata or documentation.
+Only existing runtime file changed is `flutter/lib/desktop/widgets/tabbar_widget.dart`, specifically nonclosable rows in the existing dropdown. The private Windows workflow also installs the missing SDK extraction prerequisite when needed; this is unavoidable to reach its existing native tests and packaging. Other existing modified files contain consistent version metadata or documentation.
 OSS hbbs/hbbr and independent approved HTTPS accounts, registration approval/data isolation/revocation, rdoss_v1_ filtering, strict licence_key, device password/TOTP/manual consent and E2E remain.
 Mac Spaces/input/view-only/modifier release/permission refresh/signature loading, Secrets/noreply/no official reporting and independently signed two-confirmation desktop updates remain.
 Mobile sharing defaults off, retains system consent and stop/revocation; newly added iOS/OHOS sharing remains view-only. Android keeps existing system-consent input. Runtime exception remains only the explicit independent phone-sharing entry.
