@@ -22,6 +22,11 @@ All maintained desktop/mobile version locations advance together to 1.5.19+87.
 
 Also adapt `5a22fc24c1a6ad0112ada72a3c8d899a8bca211c` only to the maintained private Windows workflow: ensure unzip is available before installing Flutter. Initial Windows job150949852297 proves unzip was missing, SDK extraction failed, and the next step could not find flutter; native tests did not run. The upstream eight-line prerequisite block is added before the unchanged Flutter action, with no runtime/dependency/feature or publication-gate changes.
 The deleted official workflow is not restored. This is partial adoption of the applicable private equivalent; keep the upstream item pending for its absent official-file scope.
+
+Also adapt `f73f58cc0a51b979a4b544f5a3dcb577add5651d` only for the existing Intel Mac private job. The initial revised Intel job150953863178 remains in `brew install llvm create-dmg` since05:55:57Z. Upstream issue17569 documents this identical command compiling LLVM and dependencies until the six-hour limit, before RustDesk starts. Our locked clang-sys1.8.1 searches existing llvm-config/Xcode libclang before default directories and reverses candidates before equal-version selection; No private macOS step sets LIBCLANG_PATH/LLVM_CONFIG_PATH or explicitly selects the newly installed Homebrew libclang.
+Select only create-dmg on x86_64; preserve the prior `brew install llvm create-dmg` command on aarch64. No LLVM version or Rust/Flutter dependency is upgraded, no LIBCLANG_PATH override/fake binding is introduced, and native cargo builds/tests remain the acceptance proof. The upstream change removed Homebrew LLVM for both Mac paths; our ARM and missing-official-workflow remainder stay pending.
+Source09d827a results, including the independently verified OHOS archive, are retained as intermediate-source evidence only. They do not certify the final revised source.
+
 Initial source158ccde13da358f02ed05d038056068e1c68f4c0 results are retained separately and cannot certify the revised source. After review, stop superseded candidate runs and execute one complete same-source matrix.
 
 ## Remaining observations (not applied or compatibility-approved)
@@ -52,7 +57,7 @@ Initial source158ccde13da358f02ed05d038056068e1c68f4c0 results are retained sepa
 - `64031c98c18d72e9cd6f1be7cfa22dae2ebd2234`: ci: name the universal Android APK artifact explicitly (#17561)
 - `5a22fc24c1a6ad0112ada72a3c8d899a8bca211c`: ci: make unzip available before installing Flutter on Windows (#17560) — private prerequisite selected above; absent official-file scope remains pending.
 - `4029d3d220b72f4c635b5061a8aae55323f7197b`: fix(mobile): keep the virtual mouse wheel and buttons inside the safe area (#17537)
-- `f73f58cc0a51b979a4b544f5a3dcb577add5651d`: ci: stop installing Homebrew LLVM for macOS builds
+- `f73f58cc0a51b979a4b544f5a3dcb577add5651d`: ci: stop installing Homebrew LLVM for macOS builds — private Intel prerequisite selected above; ARM/official-file remainder stays pending.
 - `af2fb02c42dbdee2fb350e50a6cde035063d7386`: ci: remove the unused playground workflow
 - `f8c0e7424c33d368f6ebae2a379c55099064316f`: fix(windows): match the privacy mode 2 display to a 100% primary display (#17564)
 - `6096f1d94a887644c7e831b8194c9b991b520857`: perf(linux): best-effort return of a finished decoder's heap to the system (#17573)
@@ -64,17 +69,17 @@ Linux logind/uinput revocation requires seat/session/greeter/closing behavior an
 Wayland mapping, Linux image clipboard, Mac Caps Lock/window restoration, peer geometry, mobile safe-area layout and optional hidden menus remain separate behavioral scopes. Their new tests are not claimed to pass here.
 The Windows format-string patch affects the virtual-display controller C source; this candidate does not rebuild or claim to harden that separate DLL.
 The dependency commit changes four exact registry packages (openssl 0.10.68→0.10.78, openssl-sys 0.9.104→0.9.114, zstd-safe 7.1.0→7.4.2, zstd-sys 2.0.11+zstd.1.5.6→2.2.0+zstd.1.6.0). These upgrades require dependency/native/ABI compatibility review; no vulnerability exploitation is asserted.
-Upstream policy, translations, official version, deleted/foreign workflows, Web/RISC-V or extra architectures are not adopted. The only CI adaptation is the required unzip prerequisite in the existing private Windows workflow.
+Upstream policy, translations, official version, deleted/foreign workflows, Web/RISC-V or extra architectures are not adopted. The only CI adaptations are the required Windows unzip prerequisite and Intel-only Homebrew LLVM avoidance in the existing private workflow; ARM retains its prior prerequisite command.
 
 ## Gates, preserved boundaries and regression surface
 
 This file describes a candidate, not a released version. Existing .github/upstream-baseline.json stays byte-identical until complete formal publication.
-Pending source is not counted as integrated. After success, only634e41c may be marked complete and5a22fc2 recorded as applicable private-workflow partial adoption; continuous d46 and all16 prior records must remain.
+Pending source is not counted as integrated. After success, only634e41c may be marked complete and5a22fc2/f73f58c recorded as their applicable private-workflow partial adoption; continuous d46 and all16 prior records must remain.
 PR #3 and unrelated PR #16 scopes are excluded.
 Run two independent source reviews, candidate desktop seven-package/native/Dart/security/privacy gates, Android/iOS simulator/OHOS native sharing/crypto gates, then the exact-source main desktop formal build and independent Ed25519 package/metadata verification.
 Keep main at package source until main mobile persistent signing, same-run payload checks, owned ARM4K/16K 1.5.18→1.5.19 upgrade and normal system-consent/start/stop gates plus both phone publishers finish.
 
-Only existing runtime file changed is `flutter/lib/desktop/widgets/tabbar_widget.dart`, specifically nonclosable rows in the existing dropdown. The private Windows workflow also installs the missing SDK extraction prerequisite when needed; this is unavoidable to reach its existing native tests and packaging. Other existing modified files contain consistent version metadata or documentation.
+Only existing runtime file changed is `flutter/lib/desktop/widgets/tabbar_widget.dart`, specifically nonclosable rows in the existing dropdown. The private Windows workflow also installs the missing SDK extraction prerequisite when needed. The private Intel Mac prerequisite avoids the known unused Homebrew LLVM source build, retaining existing libclang discovery and the ARM prerequisite command. Both build changes are necessary to reach their existing native tests and packaging. Other existing modified files contain consistent version metadata or documentation.
 OSS hbbs/hbbr and independent approved HTTPS accounts, registration approval/data isolation/revocation, rdoss_v1_ filtering, strict licence_key, device password/TOTP/manual consent and E2E remain.
 Mac Spaces/input/view-only/modifier release/permission refresh/signature loading, Secrets/noreply/no official reporting and independently signed two-confirmation desktop updates remain.
 Mobile sharing defaults off, retains system consent and stop/revocation; newly added iOS/OHOS sharing remains view-only. Android keeps existing system-consent input. Runtime exception remains only the explicit independent phone-sharing entry.

@@ -231,3 +231,6 @@ Linux root终端的活跃桌面授权及关闭原因/会话资源/未授权名�
 
 
 本轮初始Windows候选在SDK解压时发现GitHub构建机缺少unzip，尚未执行原生测试。现额外仅适配5a22fc2的八行前置依赖检查到已有private-build.yml，在Flutter安装前提供unzip，保留Flutter版本、应用运行逻辑及所有测试/发布门禁。原官方已删除工作流不恢复，5a22只记适用私有范围的部分采用并继续pending；634完整集成仍须正式发布后确认。初始158ccde运行结果不能代替修订源码的全矩阵，保留原证据后停止过时运行，再验证同一新提交。
+
+
+Intel Mac候选又确认与上游issue17569相同的Homebrew LLVM源码编译阻断：当前工作流未开始RustDesk构建，原生测试未运行。仅适配f73f58c到已有私有Intel路径，改为安装create-dmg；ARM仍执行原先llvm/create-dmg命令，现有clang-sys1.8.1的libclang发现与全部hwcodec/原生/加密/签名门禁保留。该上游提交只记Intel私有范围部分采用，ARM及缺失官方workflow保持pending。09d中间源码的证据单独保留，不能代替最终修订源码全矩阵。
