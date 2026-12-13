@@ -1,6 +1,6 @@
-# 2026-12-13 upstream review and recovered 1.5.19 candidate
+# 2026-12-13 upstream review and published 1.5.19
 
-Current package source remains `cd88e74fda865a169474d43d9ec65c887699ef82` (1.5.18+86).
+Published package source is `abccbfb53d2998a2abc95ee6fc8976b6efabca57` (1.5.19+87), merged exactly through PR #21. All four channels have completed publication and independent asset/tag readback. See [MOBILE_RELEASE_1.5.19.md](MOBILE_RELEASE_1.5.19.md) for actual runs, hashes, limits and regression surface. The candidate chronology below describes superseded attempts; their evidence is not final-source acceptance.
 Candidate parent is `c98ed9e264433c26bba7858abd917cf6d6a9d362`.
 The unpublished December 8 temporary checkout and test evidence are no longer present.
 This checkout recovers the same single functional adaptation and runs fresh checks; the old diff hash and prior local test summary are not current acceptance evidence.
@@ -23,16 +23,16 @@ All maintained desktop/mobile version locations advance together to 1.5.19+87.
 Also adapt `5a22fc24c1a6ad0112ada72a3c8d899a8bca211c` only to the maintained private Windows workflow: ensure unzip is available before installing Flutter. Initial Windows job150949852297 proves unzip was missing, SDK extraction failed, and the next step could not find flutter; native tests did not run. The upstream eight-line prerequisite block is added before the unchanged Flutter action, with no runtime/dependency/feature or publication-gate changes.
 The deleted official workflow is not restored. This is partial adoption of the applicable private equivalent; keep the upstream item pending for its absent official-file scope.
 
-Also adapt `f73f58cc0a51b979a4b544f5a3dcb577add5651d` only for the existing Intel Mac private job. The initial revised Intel job150953863178 remains in `brew install llvm create-dmg` since05:55:57Z. Upstream issue17569 documents this identical command compiling LLVM and dependencies until the six-hour limit, before RustDesk starts. Our locked clang-sys1.8.1 searches existing llvm-config/Xcode libclang before default directories and reverses candidates before equal-version selection; No private macOS step sets LIBCLANG_PATH/LLVM_CONFIG_PATH or explicitly selects the newly installed Homebrew libclang.
+Also adapt `f73f58cc0a51b979a4b544f5a3dcb577add5651d` only for the existing Intel Mac private job. The superseded revised Intel job150953863178 was still in `brew install llvm create-dmg` from05:55:57Z before cancellation. Upstream issue17569 documents this identical command compiling LLVM and dependencies until the six-hour limit, before RustDesk starts. Our locked clang-sys1.8.1 searches existing llvm-config/Xcode libclang before default directories and reverses candidates before equal-version selection; No private macOS step sets LIBCLANG_PATH/LLVM_CONFIG_PATH or explicitly selects the newly installed Homebrew libclang.
 Select only create-dmg on x86_64; preserve the prior `brew install llvm create-dmg` command on aarch64. No LLVM version or Rust/Flutter dependency is upgraded, no LIBCLANG_PATH override/fake binding is introduced, and native cargo builds/tests remain the acceptance proof. The upstream change removed Homebrew LLVM for both Mac paths; our ARM and missing-official-workflow remainder stay pending.
 Source09d827a results, including the independently verified OHOS archive, are retained as intermediate-source evidence only. They do not certify the final revised source.
 
 Initial source158ccde13da358f02ed05d038056068e1c68f4c0 results are retained separately and cannot certify the revised source. After review, stop superseded candidate runs and execute one complete same-source matrix.
 
-## Remaining observations (not applied or compatibility-approved)
+## Observed items and final disposition (only the three selected scopes were adopted)
 
 - `e37f7bd237b941fdede02b33d4b0e5e780c987d8`: feat: optionally close other connections with the remote desktop window (#17447)
-- `634e41c450d33aee1cac6ce7013d685f89b33263`: fix(flutter): show hidden sessions in the CM tab dropdown (#17444) — selected above, still pending until formal publication.
+- `634e41c450d33aee1cac6ce7013d685f89b33263`: fix(flutter): show hidden sessions in the CM tab dropdown (#17444) — selected scope completed and formally published as1.5.19.
 - `bab3574a5ab2721d0e77449baa5f02e3aabca3f6`: Update it.rs (#17459)
 - `1eb550422e720d18b0ecef1921d78aa42f48a678`: fix(clipboard): take ARBOARD_MTX before the macOS file-url ownership check (#17435)
 - `23eb7e7c40ef8aefa306619a6260499c94156288`: revert(clipboard): drop the macOS file-url ownership check (#17328, #17435) (#17476)
@@ -73,11 +73,11 @@ Upstream policy, translations, official version, deleted/foreign workflows, Web/
 
 ## Gates, preserved boundaries and regression surface
 
-This file describes a candidate, not a released version. Existing .github/upstream-baseline.json stays byte-identical until complete formal publication.
-Pending source is not counted as integrated. After success, only634e41c may be marked complete and5a22fc2/f73f58c recorded as their applicable private-workflow partial adoption; continuous d46 and all16 prior records must remain.
+All four same-source candidates passed before the main release sequence. Desktop publication and independent formal verification completed before the main-mobile run and the two final phone-channel promotions. The baseline stayed byte-identical until all four channels were published and independently read back.
+The postpublication baseline records only634e41c as complete and5a22fc2/f73f58c as applicable private-workflow partial adoption; continuous d46 and all16 prior records remain exactly. Observed573 is not the continuously integrated boundary:131 items remain pending, with19 complete/partial records; PR #16 tracks105 new and26 old items.
 PR #3 and unrelated PR #16 scopes are excluded.
-Run two independent source reviews, candidate desktop seven-package/native/Dart/security/privacy gates, Android/iOS simulator/OHOS native sharing/crypto gates, then the exact-source main desktop formal build and independent Ed25519 package/metadata verification.
-Keep main at package source until main mobile persistent signing, same-run payload checks, owned ARM4K/16K 1.5.18→1.5.19 upgrade and normal system-consent/start/stop gates plus both phone publishers finish.
+Two independent source and two independent merge-readiness reviews passed. Final candidates were49077856600/49077859697/49077905438/49077862663; main desktop49092552123 and main mobile49101283969 completed successfully. Seven actual desktop packages, independent Ed25519 metadata/.sig, mobile persistent signing/same-run payload checks, owned ARM4K/16K1.5.18→1.5.19 upgrades and normal16Ksystem-consent/start/stop all passed.
+Main stayed at the package source until both phone publishers finished. Later record commits are not package source, and no published tag is moved or same version rebuilt. API37 projection dumping still has a diagnostic exception after valid active-projection fields; actual frame transfer, physical devices and WAN sessions are not claimed.
 
 Only existing runtime file changed is `flutter/lib/desktop/widgets/tabbar_widget.dart`, specifically nonclosable rows in the existing dropdown. The private Windows workflow also installs the missing SDK extraction prerequisite when needed. The private Intel Mac prerequisite avoids the known unused Homebrew LLVM source build, retaining existing libclang discovery and the ARM prerequisite command. Both build changes are necessary to reach their existing native tests and packaging. Other existing modified files contain consistent version metadata or documentation.
 OSS hbbs/hbbr and independent approved HTTPS accounts, registration approval/data isolation/revocation, rdoss_v1_ filtering, strict licence_key, device password/TOTP/manual consent and E2E remain.

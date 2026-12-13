@@ -2,11 +2,11 @@
   "upstream_repository": "rustdesk/rustdesk",
   "upstream_branch": "master",
   "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
-  "last_seen_commit": "2be01200ef90041fa6ba7063af1117b10241ef1e",
-  "last_seen_stable_tag": "1.5.3",
-  "last_seen_stable_published_at": "2026-11-09T09:43:52Z",
+  "last_seen_commit": "573e6a600fc52825eacef7e1e83d78af4635b713",
+  "last_seen_stable_tag": "1.5.5",
+  "last_seen_stable_published_at": "2026-12-08T11:40:02Z",
   "policy": "UPSTREAM_SYNC.md",
-  "checked_at": "2026-12-07",
+  "checked_at": "2026-12-13",
   "pending_commits": [
     "bec9853f0d91524cd03a5ed6a7ce98b8f6f63c21",
     "66992ab7378af5052fde486c00cbde6aaa613160",
@@ -108,7 +108,37 @@
     "7c980dfa24fedfc700df196adfe2d6db1912a7d8",
     "3d68155489a4a4a37cf099480e305a1ca43f0741",
     "0dd26f0aff5f558580dfe285d733de4268b2d381",
-    "2be01200ef90041fa6ba7063af1117b10241ef1e"
+    "2be01200ef90041fa6ba7063af1117b10241ef1e",
+    "e37f7bd237b941fdede02b33d4b0e5e780c987d8",
+    "bab3574a5ab2721d0e77449baa5f02e3aabca3f6",
+    "1eb550422e720d18b0ecef1921d78aa42f48a678",
+    "23eb7e7c40ef8aefa306619a6260499c94156288",
+    "d9081d5b532659b08d74620d6289dd3bdf7c1d88",
+    "aa6cdc2712c93473b1a2376505ce20ff584a6421",
+    "6b2b07e7444b9aed57de781059f7389738d9ec8f",
+    "e221ce369c203ee73aca3541fcca336b07d32845",
+    "95d37867e4bafd5ddb9b0d39919ad054f794d398",
+    "c79b29fb2ab8524575ddae580520744a95a7e1e1",
+    "c8fcee54fa301850cbe22190e0c2dc38ba4f67bf",
+    "c9ff2ed29dfec963e6130db13dbf5f6e57fc6c3a",
+    "3f009d166548db8110cd890c8582ee4dc919b9b4",
+    "9dd97669d5bc734c69d77c940359f727726e0bfc",
+    "aeb98a2b8c731cd0dca526701307ea3d734a3bfa",
+    "471555e847983bdafbc11438f2a19eb373c32cdb",
+    "16509d16a2f7c971c04293d6b27d62432e744387",
+    "689a3d0e9d2298ba9640ad24c74bcb642ee941fe",
+    "305f716da1ec1e4449176858a50d2f0363ea9cc9",
+    "cd3d85bcc57c4ce596a21786a7c6706e9e327a9c",
+    "31eebef34c190c902d29ebefe48e15be4f1015b8",
+    "8a9417231c921530d75dc7426c44077c27629ced",
+    "64031c98c18d72e9cd6f1be7cfa22dae2ebd2234",
+    "5a22fc24c1a6ad0112ada72a3c8d899a8bca211c",
+    "4029d3d220b72f4c635b5061a8aae55323f7197b",
+    "f73f58cc0a51b979a4b544f5a3dcb577add5651d",
+    "af2fb02c42dbdee2fb350e50a6cde035063d7386",
+    "f8c0e7424c33d368f6ebae2a379c55099064316f",
+    "6096f1d94a887644c7e831b8194c9b991b520857",
+    "573e6a600fc52825eacef7e1e83d78af4635b713"
   ],
   "partially_integrated_commits": [
     {
@@ -275,6 +305,44 @@
       "formal_run": 47471865688,
       "mobile_main_run": 47480080954,
       "verified_at": "2026-12-05"
+    },
+    {
+      "commit": "634e41c450d33aee1cac6ce7013d685f89b33263",
+      "scope": "Only existing nonclosable CM dropdown row observer guard and exact visible-behavior regression",
+      "fully_integrated": true,
+      "release": "v1.5.19",
+      "source_commit": "abccbfb53d2998a2abc95ee6fc8976b6efabca57",
+      "formal_run": 49092552123,
+      "mobile_main_run": 49101283969,
+      "verified_at": "2026-12-13"
+    },
+    {
+      "commit": "5a22fc24c1a6ad0112ada72a3c8d899a8bca211c",
+      "scope": "Retained private Windows Flutter unzip prerequisite only",
+      "remaining_files": [
+        ".github/workflows/flutter-build.yml"
+      ],
+      "remaining_reason": "Removed official workflow intentionally not restored; do not reapply completed private scope",
+      "fully_integrated": false,
+      "release": "v1.5.19",
+      "source_commit": "abccbfb53d2998a2abc95ee6fc8976b6efabca57",
+      "formal_run": 49092552123,
+      "mobile_main_run": 49101283969,
+      "verified_at": "2026-12-13"
+    },
+    {
+      "commit": "f73f58cc0a51b979a4b544f5a3dcb577add5651d",
+      "scope": "Only retained private Intel Mac prerequisite omits Homebrew LLVM; prior ARM command unchanged",
+      "remaining_files": [
+        ".github/workflows/flutter-build.yml"
+      ],
+      "remaining_reason": "Private ARM LLVM-removal scope not adopted and official workflow intentionally not restored; do not reapply completed private Intel scope",
+      "fully_integrated": false,
+      "release": "v1.5.19",
+      "source_commit": "abccbfb53d2998a2abc95ee6fc8976b6efabca57",
+      "formal_run": 49092552123,
+      "mobile_main_run": 49101283969,
+      "verified_at": "2026-12-13"
     }
   ]
 }
