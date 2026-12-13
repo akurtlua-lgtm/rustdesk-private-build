@@ -1401,6 +1401,7 @@ class _TabDropDownButtonState extends State<_TabDropDownButton> {
                     Expanded(
                       child: InkWell(child: Text(label)),
                     ),
+                    if (tabInfo?.onTabCloseButton != null)
                     Obx(
                       () {
                         if (tabInfo?.onTabCloseButton != null &&
