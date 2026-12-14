@@ -3,7 +3,7 @@
 上游：https://github.com/rustdesk/rustdesk ，跟踪 master 的新提交和正式发布。
 目标：https://github.com/akurtlua-lgtm/rustdesk-private-build 。
 
-源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。当前已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258；最近已观察正式版为 1.5.3（2026-11-09，UTC+8）。本仓库已发布桌面稳定版和Android正式版均为 1.5.18（构建86），iOS模拟器及OHOS未签名开发预览也同步到1.5.18；版本独立递增，不能被较低的官方版本号覆盖或降级。初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
+源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。连续已集成 master 基线仍为 d46c7c52521a311d3ada8eeacd4f13b94e321258；2026-12-14核对官方最新正式版为1.5.5（发布于2026-12-08）。本仓库桌面稳定版、Android正式版及iOS模拟器/OHOS未签名预览均已发布1.5.19（构建87），固定包源码abccbfb53d2998a2abc95ee6fc8976b6efabca57；后续文档提交不是包源码。版本独立递增，不被较低的官方版本覆盖或降级；初始订阅基线为95cca3f661f635b3cc85c04935fe8d96d8f432ef。
 
 ## 必须保留的行为
 
@@ -248,3 +248,14 @@ iOS仅模拟器预览，不能安装iPhone；OHOS使用原同源候选HAP，API2
 
 
 Intel Mac候选又确认与上游issue17569相同的Homebrew LLVM源码编译阻断：当前工作流未开始RustDesk构建，原生测试未运行。仅适配f73f58c到已有私有Intel路径，改为安装create-dmg；ARM仍执行原先llvm/create-dmg命令，现有clang-sys1.8.1的libclang发现与全部hwcodec/原生/加密/签名门禁保留。该上游提交只记Intel私有范围部分采用，ARM及缺失官方workflow保持pending。09d中间源码的证据单独保留，不能代替最终修订源码全矩阵。
+
+
+## 2026-12-14 新增七项待审，保持四渠道1.5.19+87
+
+上游573e6a6到db75331新增7提交/7净文件，官方正式仍1.5.5。未改源码、依赖、子模块或版本，未执行新Native/Widget/SDK/设备回归，未启动候选/正式构建或发布。桌面stable/latest、Android正式及iOS模拟器/OHOS未签名预览均保持1.5.19+87和固定包源码abccbfb；旧标签不移动。精确范围和限制见[UPSTREAM_REVIEW_20261214.md](UPSTREAM_REVIEW_20261214.md)。
+
+openssl-src锁条目3.5.4→3.5.5原样文本检查通过，两完整registry归档摘要核验、实际包装源码和文件清单已审查；不是仅改版本字符串，Linux/Android实际vendored编译/原生TLS/包兼容门禁尚未完成。上游OpenSSL注释基于不同wrapper版本，RUSTSEC-2026-0477实际修复门槛为0.10.80；OpenSSL官方还列有更晚的3.5.10安全版本，不能据这条注释或3.5.5更新宣称漏洞均不适用或已经全部修复。既有Telegram测试走Rustls，不替代新native-OpenSSL兼容证据，不降低证书校验或扩大运行环境例外。
+
+两次libdrmtap新范围分别24提交/50文件及8提交/20文件，从本仓库真实0.5.12 pin到0.6.4合计94提交/76净文件；现有ABI门禁要求0.5.x，不能直接挪pin或放宽门禁。Windows隐私模式2首帧通知补丁仅文本可应用，仍需在保留激活时序下验证原生首帧、重启、恢复和权限行为；不称为已复现或修复Mac卡顿。官方32位Expand-Archive流程不恢复，私有x64既有解压和签名哨兵保持；官方bump脚本不能代替所有自建版本/构建号门禁。
+
+仅推进观察点db75331和日期，pending131+7=138，PR #16承接112新增+26旧项；连续d46及全部19条已集成/部分集成记录原文不变，不重复采用634完整或5a22/f73已采用私有部分。PR #3风险与PR #16其余兼容范围继续排除，现有权限和功能、手机渠道边界保持。此次记录回归面为空；生产服务、后台、密钥、防火墙、代理或用户本机应用/权限未改。
