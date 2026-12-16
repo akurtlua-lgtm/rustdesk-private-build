@@ -1,0 +1,747 @@
+{
+  "checked_at": "2026-11-30",
+  "review_level": "scope/dependency inventory and selected source inspection only; not native or complete security approval",
+  "base_main": "5479b701e2b3ff3c1485a6a641373e8f7abfb3bd",
+  "previous_observed": "1210eb292c7b91b2435b7f53b5e4ae57a3805cca",
+  "observed_head": "459b4141ee9173583f91029ef039783416db411c",
+  "total_new_since_target_last_seen": 42,
+  "new_commits": [
+    {
+      "sha": "da0ae889005c65686087beb270fc88270f8bff26",
+      "parents": [
+        "1210eb292c7b91b2435b7f53b5e4ae57a3805cca"
+      ],
+      "title": "docs: improve Arabic README translation and RTL formatting (#17307)",
+      "url": "https://github.com/rustdesk/rustdesk/commit/da0ae889005c65686087beb270fc88270f8bff26",
+      "stats": {
+        "total": 221,
+        "additions": 151,
+        "deletions": 70
+      },
+      "files": [
+        "docs/README-AR.md",
+        "res/rustdesk-server-pro-ar.svg"
+      ],
+      "source_response_sha256": "2b787cbe5efe99be4a98485819b68c0aa97f96a6e7557c6518d651d0c093318d"
+    },
+    {
+      "sha": "7fb571184e413d1ad9612655dd25f76ffb2d3ef3",
+      "parents": [
+        "da0ae889005c65686087beb270fc88270f8bff26"
+      ],
+      "title": "ci: enforce the Flutter lockfile in every build (#17294)",
+      "url": "https://github.com/rustdesk/rustdesk/commit/7fb571184e413d1ad9612655dd25f76ffb2d3ef3",
+      "stats": {
+        "total": 688,
+        "additions": 684,
+        "deletions": 4
+      },
+      "files": [
+        ".github/patches/apply_flutter_3.44_source_patches.sh",
+        ".github/patches/apply_flutter_3.44_web_patches.sh",
+        ".github/patches/flutter_3.22_bridge_pubspec.lock.diff",
+        ".github/patches/flutter_3.44_pubspec.lock.diff",
+        ".github/workflows/bridge.yml",
+        ".github/workflows/flutter-build.yml"
+      ],
+      "source_response_sha256": "b4685d65016969360e26fdd3fb156dc96e9d5a1fec6a16c9d80fe019ef3f6633"
+    },
+    {
+      "sha": "ef49275ddba2e306874e2f476997253229096ed2",
+      "parents": [
+        "7fb571184e413d1ad9612655dd25f76ffb2d3ef3"
+      ],
+      "title": "ci: pin every external download in the Flutter build workflow (#17298)",
+      "url": "https://github.com/rustdesk/rustdesk/commit/ef49275ddba2e306874e2f476997253229096ed2",
+      "stats": {
+        "total": 83,
+        "additions": 70,
+        "deletions": 13
+      },
+      "files": [
+        ".github/workflows/flutter-build.yml",
+        ".github/workflows/playground.yml"
+      ],
+      "source_response_sha256": "2aeda01770f7890c2f238fc3d99ace3022858afb6f4320c8b75ede68faaf8eb9"
+    },
+    {
+      "sha": "aedb901f10697229127d3617ecc3041508458155",
+      "parents": [
+        "ef49275ddba2e306874e2f476997253229096ed2"
+      ],
+      "title": "ci: build published binaries without restoring any cache (#17299)",
+      "url": "https://github.com/rustdesk/rustdesk/commit/aedb901f10697229127d3617ecc3041508458155",
+      "stats": {
+        "total": 46,
+        "additions": 36,
+        "deletions": 10
+      },
+      "files": [
+        ".github/workflows/bridge.yml",
+        ".github/workflows/flutter-build.yml"
+      ],
+      "source_response_sha256": "0de0fc4ab0b77cdc3f71e02aaaa9b292809d10e9e8e21bcf1b9d8a1adc7bb0e3"
+    },
+    {
+      "sha": "a98982d702a8387f3f880cace56763bfa85ffc3b",
+      "parents": [
+        "aedb901f10697229127d3617ecc3041508458155"
+      ],
+      "title": "ci: a vcpkg binary cache that works for CI runs; drop rust-cache from the Flutter builds (#17300)",
+      "url": "https://github.com/rustdesk/rustdesk/commit/a98982d702a8387f3f880cace56763bfa85ffc3b",
+      "stats": {
+        "total": 176,
+        "additions": 147,
+        "deletions": 29
+      },
+      "files": [
+        ".github/actions/vcpkg-cache-restore/action.yml",
+        ".github/actions/vcpkg-cache-save/action.yml",
+        ".github/workflows/bridge.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/flutter-build.yml"
+      ],
+      "source_response_sha256": "a62d52682dff80688a5ca6ac3694ee1295a299085e9756fa789184718288cf93"
+    },
+    {
+      "sha": "130b84119b5aa717b1261e516dbc89590d63f069",
+      "parents": [
+        "a98982d702a8387f3f880cace56763bfa85ffc3b"
+      ],
+      "title": "Drmtap packet min (#17286)",
+      "url": "https://github.com/rustdesk/rustdesk/commit/130b84119b5aa717b1261e516dbc89590d63f069",
+      "stats": {
+        "total": 639,
+        "additions": 508,
+        "deletions": 131
+      },
+      "files": [
+        "build.py",
+        "libs/scrap/Cargo.toml",
+        "libs/scrap/src/common/drm_reader.rs",
+        "libs/scrap/src/common/drm_render.rs",
+        "libs/scrap/src/common/drmtap_dl.rs",
+        "src/ipc.rs",
+        "src/ipc/drm.rs",
+        "src/server/drm_capturer.rs"
+      ],
+      "source_response_sha256": "d9a7c12ffcc33ebd157076530cd0f2e04869fd595869e01011d305bb8dc8d8bd"
+    },
+    {
+      "sha": "64fb67d4f3368e89969340686a8d5e19560552e8",
+      "parents": [
+        "130b84119b5aa717b1261e516dbc89590d63f069"
+      ],
+      "title": "Fix/preserve ipc reg recovery (#17278)",
+      "url": "https://github.com/rustdesk/rustdesk/commit/64fb67d4f3368e89969340686a8d5e19560552e8",
+      "stats": {
+        "total": 150,
+        "additions": 141,
+        "deletions": 9
+      },
+      "files": [
+        "libs/base/src/config/keys.rs",
+        "libs/hbb_common",
+        "src/ipc.rs",
+        "src/ipc/config_tests.rs",
+        "src/privacy_mode/win_virtual_display.rs",
+        "src/trusted_devices/config.rs",
+        "src/trusted_devices/policy.rs",
+        "src/trusted_devices/tests.rs"
+      ],
+      "source_response_sha256": "c440d6941c2c7c226e79a2ae04b93c1fe701884c556ca9acea9ec56397e50b6d"
+    },
+    {
+      "sha": "459b4141ee9173583f91029ef039783416db411c",
+      "parents": [
+        "64fb67d4f3368e89969340686a8d5e19560552e8"
+      ],
+      "title": "Add keyboard mode to Display settings (#17236)",
+      "url": "https://github.com/rustdesk/rustdesk/commit/459b4141ee9173583f91029ef039783416db411c",
+      "stats": {
+        "total": 128,
+        "additions": 128,
+        "deletions": 0
+      },
+      "files": [
+        "flutter/lib/consts.dart",
+        "flutter/lib/desktop/pages/desktop_setting_page.dart",
+        "flutter/lib/models/model.dart",
+        "flutter/test/keyboard_mode_setting_test.dart",
+        "libs/base/src/config/keys.rs",
+        "src/lang/ar.rs",
+        "src/lang/az.rs",
+        "src/lang/be.rs",
+        "src/lang/bg.rs",
+        "src/lang/ca.rs",
+        "src/lang/cn.rs",
+        "src/lang/cs.rs",
+        "src/lang/da.rs",
+        "src/lang/de.rs",
+        "src/lang/el.rs",
+        "src/lang/eo.rs",
+        "src/lang/es.rs",
+        "src/lang/et.rs",
+        "src/lang/eu.rs",
+        "src/lang/fa.rs",
+        "src/lang/fi.rs",
+        "src/lang/fr.rs",
+        "src/lang/ge.rs",
+        "src/lang/gl.rs",
+        "src/lang/gu.rs",
+        "src/lang/he.rs",
+        "src/lang/hi.rs",
+        "src/lang/hr.rs",
+        "src/lang/hu.rs",
+        "src/lang/id.rs",
+        "src/lang/it.rs",
+        "src/lang/ja.rs",
+        "src/lang/ko.rs",
+        "src/lang/kz.rs",
+        "src/lang/lt.rs",
+        "src/lang/lv.rs",
+        "src/lang/ml.rs",
+        "src/lang/nb.rs",
+        "src/lang/nl.rs",
+        "src/lang/pl.rs",
+        "src/lang/pt_BR.rs",
+        "src/lang/pt_PT.rs",
+        "src/lang/ro.rs",
+        "src/lang/ru.rs",
+        "src/lang/sc.rs",
+        "src/lang/sk.rs",
+        "src/lang/sl.rs",
+        "src/lang/sq.rs",
+        "src/lang/sr.rs",
+        "src/lang/sv.rs",
+        "src/lang/ta.rs",
+        "src/lang/template.rs",
+        "src/lang/th.rs",
+        "src/lang/tr.rs",
+        "src/lang/tw.rs",
+        "src/lang/uk.rs",
+        "src/lang/ur.rs",
+        "src/lang/vi.rs"
+      ],
+      "source_response_sha256": "672c340a566ddd0f3e7d95d133c6c77b0f2084d3ba6228cbd105e2659de9013b"
+    }
+  ],
+  "net_files": [
+    ".github/actions/vcpkg-cache-restore/action.yml",
+    ".github/actions/vcpkg-cache-save/action.yml",
+    ".github/patches/apply_flutter_3.44_source_patches.sh",
+    ".github/patches/apply_flutter_3.44_web_patches.sh",
+    ".github/patches/flutter_3.22_bridge_pubspec.lock.diff",
+    ".github/patches/flutter_3.44_pubspec.lock.diff",
+    ".github/workflows/bridge.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/flutter-build.yml",
+    ".github/workflows/playground.yml",
+    "build.py",
+    "docs/README-AR.md",
+    "flutter/lib/consts.dart",
+    "flutter/lib/desktop/pages/desktop_setting_page.dart",
+    "flutter/lib/models/model.dart",
+    "flutter/test/keyboard_mode_setting_test.dart",
+    "libs/base/src/config/keys.rs",
+    "libs/hbb_common",
+    "libs/scrap/Cargo.toml",
+    "libs/scrap/src/common/drm_reader.rs",
+    "libs/scrap/src/common/drm_render.rs",
+    "libs/scrap/src/common/drmtap_dl.rs",
+    "res/rustdesk-server-pro-ar.svg",
+    "src/ipc.rs",
+    "src/ipc/config_tests.rs",
+    "src/ipc/drm.rs",
+    "src/lang/ar.rs",
+    "src/lang/az.rs",
+    "src/lang/be.rs",
+    "src/lang/bg.rs",
+    "src/lang/ca.rs",
+    "src/lang/cn.rs",
+    "src/lang/cs.rs",
+    "src/lang/da.rs",
+    "src/lang/de.rs",
+    "src/lang/el.rs",
+    "src/lang/eo.rs",
+    "src/lang/es.rs",
+    "src/lang/et.rs",
+    "src/lang/eu.rs",
+    "src/lang/fa.rs",
+    "src/lang/fi.rs",
+    "src/lang/fr.rs",
+    "src/lang/ge.rs",
+    "src/lang/gl.rs",
+    "src/lang/gu.rs",
+    "src/lang/he.rs",
+    "src/lang/hi.rs",
+    "src/lang/hr.rs",
+    "src/lang/hu.rs",
+    "src/lang/id.rs",
+    "src/lang/it.rs",
+    "src/lang/ja.rs",
+    "src/lang/ko.rs",
+    "src/lang/kz.rs",
+    "src/lang/lt.rs",
+    "src/lang/lv.rs",
+    "src/lang/ml.rs",
+    "src/lang/nb.rs",
+    "src/lang/nl.rs",
+    "src/lang/pl.rs",
+    "src/lang/pt_BR.rs",
+    "src/lang/pt_PT.rs",
+    "src/lang/ro.rs",
+    "src/lang/ru.rs",
+    "src/lang/sc.rs",
+    "src/lang/sk.rs",
+    "src/lang/sl.rs",
+    "src/lang/sq.rs",
+    "src/lang/sr.rs",
+    "src/lang/sv.rs",
+    "src/lang/ta.rs",
+    "src/lang/template.rs",
+    "src/lang/th.rs",
+    "src/lang/tr.rs",
+    "src/lang/tw.rs",
+    "src/lang/uk.rs",
+    "src/lang/ur.rs",
+    "src/lang/vi.rs",
+    "src/privacy_mode/win_virtual_display.rs",
+    "src/server/drm_capturer.rs",
+    "src/trusted_devices/config.rs",
+    "src/trusted_devices/policy.rs",
+    "src/trusted_devices/tests.rs"
+  ],
+  "dependencies": [
+    {
+      "name": "hbb_common since prior observation",
+      "old": "450cc1d7b729cfa8d19b5a7527c9cc2fe54cf5eb",
+      "new": "4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae",
+      "total_commits": 8,
+      "commits": [
+        {
+          "sha": "bb416bc94e48fa73046017f8ce4214324146cebe",
+          "title": "Merge pull request #634 from fufesou/fix/tcp-websocket-error-propagation"
+        },
+        {
+          "sha": "8a3106144bdc6c8e4aa3a30fdcedb10e345aab19",
+          "title": "Inherit the default keyboard mode in peer configuration"
+        },
+        {
+          "sha": "dbef1531d35d6eba745e4adf37674e24838b452c",
+          "title": "Keep automatic peer keyboard mode selection on mobile"
+        },
+        {
+          "sha": "7900bd4420c9b28647efb760dc17b1b4c3425996",
+          "title": "feat(config): allow bulk writes to preserve a stored option"
+        },
+        {
+          "sha": "cf03e4aedcadf55b342aa93a8b948bb9e08e8351",
+          "title": "Merge pull request #646 from 21pages/keyboard-mode2"
+        },
+        {
+          "sha": "e0e83409933c8550607e3ea94df7290997c34c49",
+          "title": "refactor(config): keep option-preserving setters beside the bulk setters"
+        },
+        {
+          "sha": "8d6b5ff4556ad8316eac8c0e2f9a53e1173ee9e9",
+          "title": "feat(config): preserve multiple option keys during bulk writes"
+        },
+        {
+          "sha": "4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae",
+          "title": "Merge pull request #650 from fufesou/fix/preserve-ipc-reg-recovery"
+        }
+      ],
+      "files": [
+        "src/config.rs"
+      ],
+      "compare_sha256": "cabdda3f50dcdf8f06003ecbc28681f054e636aa88b9d1647aad92a8139e0067",
+      "adopted": false
+    },
+    {
+      "name": "hbb_common from actual target pin",
+      "old": "fae47e024dd83cef6aaecde0aa7d11731df11649",
+      "new": "4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae",
+      "total_commits": 9,
+      "commits": [
+        {
+          "sha": "450cc1d7b729cfa8d19b5a7527c9cc2fe54cf5eb",
+          "title": "fix: preserve TCP and WebSocket error causes"
+        },
+        {
+          "sha": "bb416bc94e48fa73046017f8ce4214324146cebe",
+          "title": "Merge pull request #634 from fufesou/fix/tcp-websocket-error-propagation"
+        },
+        {
+          "sha": "8a3106144bdc6c8e4aa3a30fdcedb10e345aab19",
+          "title": "Inherit the default keyboard mode in peer configuration"
+        },
+        {
+          "sha": "dbef1531d35d6eba745e4adf37674e24838b452c",
+          "title": "Keep automatic peer keyboard mode selection on mobile"
+        },
+        {
+          "sha": "7900bd4420c9b28647efb760dc17b1b4c3425996",
+          "title": "feat(config): allow bulk writes to preserve a stored option"
+        },
+        {
+          "sha": "cf03e4aedcadf55b342aa93a8b948bb9e08e8351",
+          "title": "Merge pull request #646 from 21pages/keyboard-mode2"
+        },
+        {
+          "sha": "e0e83409933c8550607e3ea94df7290997c34c49",
+          "title": "refactor(config): keep option-preserving setters beside the bulk setters"
+        },
+        {
+          "sha": "8d6b5ff4556ad8316eac8c0e2f9a53e1173ee9e9",
+          "title": "feat(config): preserve multiple option keys during bulk writes"
+        },
+        {
+          "sha": "4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae",
+          "title": "Merge pull request #650 from fufesou/fix/preserve-ipc-reg-recovery"
+        }
+      ],
+      "files": [
+        "src/config.rs",
+        "src/tcp.rs",
+        "src/websocket.rs"
+      ],
+      "compare_sha256": "8286dc9ae7b8e73c7b41c7e5c3cbd2c6e788941279a16bed103c4cf988e43740",
+      "adopted": false
+    },
+    {
+      "name": "libdrmtap",
+      "old": "5936a7a88b94aa43516a3dd0eb509d2383f31e2d",
+      "new": "12600215d37ae66417a8dcef1e56c01ccf2933ac",
+      "total_commits": 62,
+      "commits": [
+        {
+          "sha": "32fdbb9ef4c3794dccbd8e370256eff18b45d741",
+          "title": "Opt-in GPU block hash to skip the readback of an unchanged screen"
+        },
+        {
+          "sha": "d9becdc478f6be0c77d377bd0842202365022a90",
+          "title": "skip-unchanged: fix stale frames found in review"
+        },
+        {
+          "sha": "d046b1ec7d2ef33ab3efd1e9942cebc35ff8d843",
+          "title": "skip-unchanged: hash the raw texel bits"
+        },
+        {
+          "sha": "dbe8a0c999a193f56f2e977bec220e7ea432d742",
+          "title": "skip-unchanged: hash only from 1080p up"
+        },
+        {
+          "sha": "7147dd880f7be9ab5558273a0482c6a3b97e2799",
+          "title": "release 0.5.13: opt-in skip of the readback of an unchanged frame"
+        },
+        {
+          "sha": "0afc55c75aee8b4dc2192aaa5a455f45f18103ce",
+          "title": "skip-unchanged: commit only a hash computed in this call, test cleanup"
+        },
+        {
+          "sha": "c08150dd2478e494d589efc11557927faf9142d3",
+          "title": "skip-unchanged: hash the converted image, not the scanout"
+        },
+        {
+          "sha": "c3227c5f78c738b7037298bffa3d17efa3854c90",
+          "title": "skip-unchanged: test gate on the ES 3 context, grab_mapped_fast docs"
+        },
+        {
+          "sha": "b585b4d53e4049e1c07b1cb1bb18644e564ca3b5",
+          "title": "docs: usage of DRMTAP_SKIP_UNCHANGED in the README and the stream example"
+        },
+        {
+          "sha": "f811bd8dd94f3a57555f2f8df79ce07dbb890208",
+          "title": "docs: blank lines around the new CHANGELOG and README blocks"
+        },
+        {
+          "sha": "105b1f56f2f98814d4065258d0ecb468813fe1f6",
+          "title": "cursor: accelerate aligned GPU cursor readback on x86"
+        },
+        {
+          "sha": "ad89f51a5656a17b997c5fcf9136c1bfbb82693d",
+          "title": "fix(cursor): allow compiler-wide AVX flags in streaming copy"
+        },
+        {
+          "sha": "721abd226feee26b826b4c2e1bd50ccb1b13167a",
+          "title": "cursor: share streaming readback with the privileged helper"
+        },
+        {
+          "sha": "1aa18ddc738a6f6aff7498f8a7851288c7676d18",
+          "title": "helper: spell out datum_b so clang builds the helper"
+        },
+        {
+          "sha": "736a93f0e726ba2d14172be447a3aec8906f8922",
+          "title": "release 0.5.14: streaming cursor readback and the helper builds with clang"
+        },
+        {
+          "sha": "d0507a04ad25a03a73e7fd67f96007e56ad3da32",
+          "title": "readme: no cursor on drivers without a cursor plane"
+        },
+        {
+          "sha": "153621effa14a56041e8cad658464dc28943a577",
+          "title": "layers: describe a scanout as a list of KMS planes"
+        },
+        {
+          "sha": "c8671eb4bac48f137c767be111a63b2fb1ad04e0",
+          "title": "gpu-egl: compose a list of layers into one frame"
+        },
+        {
+          "sha": "3ee27b60dc4c95c3756f9ecf8b9e5e851a8f3762",
+          "title": "helper: CMD_GRAB_LAYERS returns every lit layer as a packet"
+        },
+        {
+          "sha": "1db86f233fc29621e100317307beb597a5c4d103",
+          "title": "grab: compose multi-plane frames and add the packet API"
+        },
+        {
+          "sha": "933dfa6d1705c00fbc52b82b5398711f5e1460ad",
+          "title": "tests: layer math, hostile packets, CPU and GPU composition"
+        },
+        {
+          "sha": "a098224305b70c7eb4b4f3ead656c4f8d41c6beb",
+          "title": "examples: packet_capture, multi-plane split capture in two processes"
+        },
+        {
+          "sha": "f6e427d1683602e2a4c3d67f08b16100ad551c5c",
+          "title": "fuzz: fuzz_packet for drmtap_convert_packet"
+        },
+        {
+          "sha": "0e2df347d06c9627903697157dd9577dead3db83",
+          "title": "docs: multi-plane scanout"
+        },
+        {
+          "sha": "519a170d400cd2f4911239ea50628769114a0bee",
+          "title": "release 0.6.0: multi-plane scanout"
+        },
+        {
+          "sha": "854457de1a9a559ed0a6814a13cf2fa32c9a8c09",
+          "title": "gpu-egl: never release a texture the frame being composed still uses"
+        },
+        {
+          "sha": "696223d83193ddab0163327e22bd630a92ec8468",
+          "title": "helper: set the cursor hotspot cap, and rate-limit layer export failures"
+        },
+        {
+          "sha": "5404bc1ab17d57ca1e1db876ae8b1f9ee7475493",
+          "title": "grab: review fixes for multi-plane capture"
+        },
+        {
+          "sha": "50fa4f77d6cc2c075b30d9c98f94d9d0c86583b2",
+          "title": "tests: pinning, underlay timing, chroma bounds, packet init"
+        },
+        {
+          "sha": "969f92c1c617c90e42b8dd011d75f4e669067432",
+          "title": "fuzz: fuzz_packet refuses to run without a render node or udmabuf"
+        },
+        {
+          "sha": "014673f3856f13d7d82130b90696ec05d62051e0",
+          "title": "docs: changelog and readme for the review fixes, crate sources synced"
+        },
+        {
+          "sha": "66b457028c28a56af7f1dc814170acb5ed5747f8",
+          "title": "grab: narrow the covering layer from its own rect"
+        },
+        {
+          "sha": "260cee685fe06e3007cbf3656c9010af4124f59c",
+          "title": "convert: a primary-alone fallback reports its plane rotation"
+        },
+        {
+          "sha": "358e5985877c65e404559d18cbe17fb6c2fee695",
+          "title": "abi: drmtap_abi and DRMTAP_ABI_LEVEL, an ABI level apart from the version"
+        },
+        {
+          "sha": "dae2137be076e61490788e889d5254fb9358fec7",
+          "title": "errors: every error return of the public API leaves a message"
+        },
+        {
+          "sha": "3debdf26c1bbd18d26a7f548705d2ee7ffc16a9f",
+          "title": "grab: grab_desc through the helper returns the covering plane it describes"
+        },
+        {
+          "sha": "56a52643f9db3cf15d0734a1dee76452b4ff82d7",
+          "title": "grab: a one-plane fallback stands for the screen, never the window"
+        },
+        {
+          "sha": "8dfe0fab9bddacb3035c8e0b2e44ae734cf791eb",
+          "title": "convert: the converter reports the rotation of every one-layer frame"
+        },
+        {
+          "sha": "4ba11e31050a83a4e0c569594745f48822a1b65c",
+          "title": "layers: more planes than the cache holds take the legacy lookup"
+        },
+        {
+          "sha": "9dfbc037612246ec592b647cde598b0d226f5648",
+          "title": "packet: hostile fourccs print as hex, chroma strides are bounded"
+        },
+        {
+          "sha": "537cb6bb8a72f9ec74589f63ef09be33129d9995",
+          "title": "helper: bound CMD_GRAB_LAYERS on its own, and log the real errno"
+        },
+        {
+          "sha": "5b7a08e6123c561065e6d572d7249bf8e4a87d43",
+          "title": "grab_desc: an unreadable mode is an error; fuzz builds off /tmp; small fixes"
+        },
+        {
+          "sha": "8838e982adcb72d0889ac01bd7a39afa0948288a",
+          "title": "docs: the packet boundary, the read-only fd caveat, fallbacks, ABI level 1"
+        },
+        {
+          "sha": "de91f6ce085c61981baaeda37fe2fdbb00408f85",
+          "title": "tests: planecap runs with the integration environment"
+        },
+        {
+          "sha": "3a2c54bef8b2e68204e94ef4a77e08d68b1bd85b",
+          "title": "docs: say why the seccomp filter allows every DRM ioctl"
+        },
+        {
+          "sha": "07410cc40d2b1ef677ab1997e5cc2d37240ddd3d",
+          "title": "docs: header and SECURITY.md follow the covering-plane fallback"
+        },
+        {
+          "sha": "80c57b03850a01de1101ebe8667d451369101221",
+          "title": "helper: the CMD_GRAB_LAYERS backoff is per CRTC"
+        },
+        {
+          "sha": "05ec9dce89dd1a5f0c7e071dde7b979422b7be15",
+          "title": "docs: the helper backoff is per CRTC"
+        },
+        {
+          "sha": "3521cf60c1c8cb9ea4175eb37a4798c408e70666",
+          "title": "docs: examples list, multi-plane in the architecture and the docs index"
+        },
+        {
+          "sha": "b59490de9aa7da9451df71fbf3bb96d5f8e9afb4",
+          "title": "changelog: no apostrophes in the 0.6.0 section"
+        },
+        {
+          "sha": "cfd2431395dc646bd2ca761e1b749a7118ab9608",
+          "title": "multiplane: fixes from the review of aaffcb3"
+        },
+        {
+          "sha": "ebf0e97260c5f32207cd510a29c5f4790a8cbfcf",
+          "title": "docs: multi-plane fallbacks as the code does them"
+        },
+        {
+          "sha": "7a9f7f880b51be5e13489e83796ef772daae8aef",
+          "title": "review fixes: one-layer packet docs match the composer routing, 24-bit min bpp, cursor drain counts received bytes"
+        },
+        {
+          "sha": "f70a1cda2e823a1c9fd673928c14e08221050cf6",
+          "title": "one-layer AYUV and XYUV8888 packets go through the composer so their YCbCr hints apply"
+        },
+        {
+          "sha": "a789cd3eb3b8309210cbcddc2544cd33530c1fee",
+          "title": "a single plane that is not the whole screen is composed to the CRTC size"
+        },
+        {
+          "sha": "656187256f667aaff85bdba819013b4f346f6bbc",
+          "title": "libdrmtap 0.6.1"
+        },
+        {
+          "sha": "e5ea0313ade70e28db197af57affcb621439253f",
+          "title": "drmtap_grab keeps returning the buffer of a single plane"
+        },
+        {
+          "sha": "20e65aca1db0e615d31212236dc45a0bd867eb6a",
+          "title": "review fixes for the single-plane compose"
+        },
+        {
+          "sha": "bb3297d442d37b94d4ef490f78922653ce83f214",
+          "title": "a single plane that cannot be composed is not exported twice per frame"
+        },
+        {
+          "sha": "6c2174eb76b65e008cb5685daa68b23612f6b2e1",
+          "title": "second review fixes for the single-plane compose"
+        },
+        {
+          "sha": "6e78dc7c33c18d7c191104b9862d37064b98f199",
+          "title": "changelog: say that a too small caller buffer is still -ENOSPC"
+        },
+        {
+          "sha": "12600215d37ae66417a8dcef1e56c01ccf2933ac",
+          "title": "review fixes for the single-plane compose fallback"
+        }
+      ],
+      "files": [
+        ".gitignore",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "README.md",
+        "SECURITY.md",
+        "bindings/rust/libdrmtap-sys/Cargo.toml",
+        "bindings/rust/libdrmtap-sys/csrc/cursor.c",
+        "bindings/rust/libdrmtap-sys/csrc/cursor_copy.h",
+        "bindings/rust/libdrmtap-sys/csrc/drm_enumerate.c",
+        "bindings/rust/libdrmtap-sys/csrc/drm_grab.c",
+        "bindings/rust/libdrmtap-sys/csrc/drmtap-helper.c",
+        "bindings/rust/libdrmtap-sys/csrc/drmtap.c",
+        "bindings/rust/libdrmtap-sys/csrc/drmtap.h",
+        "bindings/rust/libdrmtap-sys/csrc/drmtap_internal.h",
+        "bindings/rust/libdrmtap-sys/csrc/gpu_egl.c",
+        "bindings/rust/libdrmtap-sys/csrc/layers.h",
+        "bindings/rust/libdrmtap-sys/csrc/layers_kms.h",
+        "bindings/rust/libdrmtap-sys/csrc/pixel_convert.c",
+        "bindings/rust/libdrmtap-sys/csrc/privilege_helper.c",
+        "bindings/rust/libdrmtap-sys/csrc/wire.h",
+        "bindings/rust/libdrmtap-sys/src/lib.rs",
+        "bindings/rust/libdrmtap/Cargo.toml",
+        "bindings/rust/libdrmtap/README.md",
+        "bindings/rust/libdrmtap/src/lib.rs",
+        "docs/README.md",
+        "docs/research/05_api_and_architecture.md",
+        "docs/research/06_github_issues_analysis.md",
+        "examples/packet_capture.c",
+        "examples/split_capture.c",
+        "examples/stream.c",
+        "fuzz/README.md",
+        "fuzz/build.sh",
+        "fuzz/fuzz_packet.c",
+        "helper/drmtap-helper.c",
+        "include/drmtap.h",
+        "libdrmtap.map",
+        "meson.build",
+        "src/cursor.c",
+        "src/cursor_copy.h",
+        "src/drm_enumerate.c",
+        "src/drm_grab.c",
+        "src/drmtap.c",
+        "src/drmtap_internal.h",
+        "src/gpu_egl.c",
+        "src/layers.h",
+        "src/layers_kms.h",
+        "src/pixel_convert.c",
+        "src/privilege_helper.c",
+        "src/privilege_helper_stub.c",
+        "src/wire.h",
+        "tests/test_abi.c",
+        "tests/test_capture.c",
+        "tests/test_cursor.c",
+        "tests/test_errors.c",
+        "tests/test_hashskip.c",
+        "tests/test_layers.c",
+        "tests/test_planecap.c",
+        "tests/test_wire.c",
+        "tools/check-abi-symbols.sh",
+        "tools/check-version.sh",
+        "tools/sync-crate.sh"
+      ],
+      "compare_sha256": "50daf4d5b2de43556c07792e2df2be0a1bc5463804191c06a803e75ff0dc8bb3",
+      "adopted": false
+    }
+  ],
+  "upstream_stable": "1.5.3",
+  "stable_release": "v1.5.14",
+  "version": "1.5.14+82",
+  "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
+  "pending_scopes_in_main": 26,
+  "runtime_source_changed": false,
+  "patches_applied": false,
+  "native_tests_executed": false,
+  "workflow_dispatched": false,
+  "release_created": false,
+  "baseline_advanced": false,
+  "production_changed": false,
+  "decision": "hold stable; preserve existing draft, full native compatibility and privileged dependency review incomplete"
+}
