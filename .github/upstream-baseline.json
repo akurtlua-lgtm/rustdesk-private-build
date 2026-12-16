@@ -2,11 +2,11 @@
   "upstream_repository": "rustdesk/rustdesk",
   "upstream_branch": "master",
   "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
-  "last_seen_commit": "8405eaedbe4d817a3bd7dc1defe109944f9cd64c",
+  "last_seen_commit": "115f0e8cb0d0c595b3fe01877c38eae42922ce7b",
   "last_seen_stable_tag": "1.5.5",
   "last_seen_stable_published_at": "2026-12-08T11:40:02Z",
   "policy": "UPSTREAM_SYNC.md",
-  "checked_at": "2026-12-15",
+  "checked_at": "2026-12-16",
   "pending_commits": [
     "bec9853f0d91524cd03a5ed6a7ce98b8f6f63c21",
     "66992ab7378af5052fde486c00cbde6aaa613160",
@@ -149,7 +149,16 @@
     "db4050efa8287ba1b59075e09b3ce4da12d7aeb8",
     "536249f4f83a3db710a791ccb6840f9dce9901a6",
     "3496da5c7127b96c52768459e9bc9e594c4701b4",
-    "8405eaedbe4d817a3bd7dc1defe109944f9cd64c"
+    "8405eaedbe4d817a3bd7dc1defe109944f9cd64c",
+    "10bcab4d3cfa11447a73f68474ea4ea7e2c8476a",
+    "1499419e7a581c9cdb9be0ce96a536d069deefce",
+    "ed0867ae1d2bd7e4c897192f6e63c9e2f45555c8",
+    "0ad5186f5ee337770e4d93801a9285f2ecea54b5",
+    "16475187ef00bc60dd5424bf8fd08f3f539fb587",
+    "db72cacf66913a6ad3d951be030bbd2015bb52c4",
+    "9795cc06981abf14319f4d4013ab0437a25848a7",
+    "431aea0ca7beed9830635123c371b3bedf356a44",
+    "115f0e8cb0d0c595b3fe01877c38eae42922ce7b"
   ],
   "partially_integrated_commits": [
     {
