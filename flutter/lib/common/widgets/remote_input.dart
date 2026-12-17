@@ -102,6 +102,7 @@ class _RawTouchGestureDetectorRegionState
   // `onDoubleTap()` does not provide the position of the tap event.
   Offset _lastPosOfDoubleTapDown = Offset.zero;
   bool _touchModePanStarted = false;
+  bool _mobileHoldDragPressed = false;
   Offset _doubleFinerTapPosition = Offset.zero;
 
   // For mouse mode, we need to block the events when the cursor is in a blocked area.
@@ -116,6 +117,7 @@ class _RawTouchGestureDetectorRegionState
   bool get handleTouch => (isDesktop || isWebDesktop) || ffiModel.touchMode;
   SessionID get sessionId => ffi.sessionId;
   bool get canvasLocked => isMobile && ffi.canvasModel.locked;
+  bool get _isNativeMobile => isMobile && !isWeb;
 
   @override
   Widget build(BuildContext context) {
@@ -327,8 +329,14 @@ class _RawTouchGestureDetectorRegionState
     if (isNotTouchBasedDevice()) {
       return;
     }
-    if (!handleTouch) {
+    if (_isNativeMobile ? !ffiModel.touchMode : !handleTouch) {
       if (isSpecialHoldDragActive) return;
+      if (_isNativeMobile) {
+        if (!inputModel.keyboardPerm ||
+            inputModel.isViewOnly ||
+            inputModel.isViewCamera) return;
+        _mobileHoldDragPressed = true;
+      }
       await inputModel.sendMouse('down', MouseButtons.left);
     }
   }
@@ -344,6 +352,10 @@ class _RawTouchGestureDetectorRegionState
   }
 
   onHoldDragEnd(DragEndDetails d) async {
+    if (_isNativeMobile) {
+      await _releaseMobileHoldDrag();
+      return;
+    }
     if (isNotTouchBasedDevice()) {
       return;
     }
@@ -516,7 +528,11 @@ class _RawTouchGestureDetectorRegionState
     }
   }
 
-  get onHoldDragCancel => null;
+  Future<void> _releaseMobileHoldDrag() async {
+    if (!_mobileHoldDragPressed) return;
+    _mobileHoldDragPressed = false;
+    await inputModel.sendMouse('up', MouseButtons.left);
+  }
   get onThreeFingerVerticalDragUpdate => ffi.ffiModel.isPeerAndroid
       ? null
       : (d) {
@@ -564,7 +580,8 @@ class _RawTouchGestureDetectorRegionState
               (instance) => instance
                 ..onHoldDragStart = onHoldDragStart
                 ..onHoldDragUpdate = onHoldDragUpdate
-                ..onHoldDragCancel = onHoldDragCancel
+                ..onHoldDragCancel =
+                    _isNativeMobile ? _releaseMobileHoldDrag : null
                 ..onHoldDragEnd = onHoldDragEnd),
       DoubleFinerTapGestureRecognizer:
           GestureRecognizerFactoryWithHandlers<DoubleFinerTapGestureRecognizer>(
