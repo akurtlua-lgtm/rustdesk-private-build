@@ -2,11 +2,11 @@
   "upstream_repository": "rustdesk/rustdesk",
   "upstream_branch": "master",
   "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
-  "last_seen_commit": "115f0e8cb0d0c595b3fe01877c38eae42922ce7b",
+  "last_seen_commit": "e52d5a3c74c51fd0bd2862835576f529fb366940",
   "last_seen_stable_tag": "1.5.5",
   "last_seen_stable_published_at": "2026-12-08T11:40:02Z",
   "policy": "UPSTREAM_SYNC.md",
-  "checked_at": "2026-12-16",
+  "checked_at": "2026-12-19",
   "pending_commits": [
     "bec9853f0d91524cd03a5ed6a7ce98b8f6f63c21",
     "66992ab7378af5052fde486c00cbde6aaa613160",
@@ -158,7 +158,26 @@
     "db72cacf66913a6ad3d951be030bbd2015bb52c4",
     "9795cc06981abf14319f4d4013ab0437a25848a7",
     "431aea0ca7beed9830635123c371b3bedf356a44",
-    "115f0e8cb0d0c595b3fe01877c38eae42922ce7b"
+    "115f0e8cb0d0c595b3fe01877c38eae42922ce7b",
+    "5b124290f9f8e2a15b5bcdb519b0a29a41b47c53",
+    "a0a92e9a0d8c20ed291aa2ba9bc0879f1d11085a",
+    "2d5254a62a78e892715f5280c3136a96aefb9933",
+    "ef2179ea044f90a36126b4b73949512cb20ff801",
+    "0ecb288fd10273fc3e5d789ad8cfe6af181aec13",
+    "e1de17b6ff710ce32e7f939cc247342fbd925c03",
+    "b8a26b91551edc2e9a00ebc71a1b239dca9a36e7",
+    "b47d781c4b1c7156fdc990a38b93df37e5abe53b",
+    "d6ccda5da3896d387c2cf12220d2a7455c390462",
+    "ee96d537b60f2780d56dee9ffd203b8d2eb8a669",
+    "2b9ff2a81e4e0ea71e86c72bc2c0a7798c4be1f3",
+    "6879717d2f2ff9b38f0f36fdc1e3f08725786554",
+    "d5cec7d4ab9dc5ce958b72c12564d983cf48b09a",
+    "79c881d0db380133a22896ecb86e536f6f335ee7",
+    "302a3c36f47ff54d67bf9ab4fa26f7f9bf3f0a85",
+    "dff642df15a7cbb21da025bd2c08879df464c8a9",
+    "15624fb6f84f6edd4fc4b2e45f3ef13e168c4383",
+    "4bc7c92123808c7d10289b0792b87504feedd9dd",
+    "e52d5a3c74c51fd0bd2862835576f529fb366940"
   ],
   "partially_integrated_commits": [
     {
@@ -363,6 +382,17 @@
       "formal_run": 49092552123,
       "mobile_main_run": 49101283969,
       "verified_at": "2026-12-13"
+    },
+    {
+      "commit": "ef2179ea044f90a36126b4b73949512cb20ff801",
+      "scope": "Native Android/iOS Flutter controller mouse mode only: pair a permitted double-tap hold press with one permission-checked release on cancellation or normal completion, plus its focused widget regression",
+      "remaining_scope": "Upstream Web behavior in the shared Flutter gesture handler is outside this release",
+      "fully_integrated": false,
+      "release": "v1.5.20",
+      "source_commit": "f5edbb4ec036c20523b8cde6669e7d4771186879",
+      "formal_run": 50427176143,
+      "mobile_main_run": 50440571411,
+      "verified_at": "2026-12-19"
     }
   ]
 }

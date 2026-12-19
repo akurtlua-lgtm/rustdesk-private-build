@@ -3,7 +3,7 @@
 上游：https://github.com/rustdesk/rustdesk ，跟踪 master 的新提交和正式发布。
 目标：https://github.com/akurtlua-lgtm/rustdesk-private-build 。
 
-源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。连续已集成 master 基线仍为 d46c7c52521a311d3ada8eeacd4f13b94e321258；2026-12-16核对官方最新正式版为1.5.5（发布于2026-12-08）。本仓库桌面稳定版、Android正式版及iOS模拟器/OHOS未签名预览均已发布1.5.19（构建87），固定包源码abccbfb53d2998a2abc95ee6fc8976b6efabca57；后续文档提交不是包源码。版本独立递增，不被较低的官方版本覆盖或降级；初始订阅基线为95cca3f661f635b3cc85c04935fe8d96d8f432ef。
+源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。连续已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258。2026-12-19 核对上游正式版为 1.5.5，发布于 2026-12-08。本仓库桌面稳定版、Android 正式版、iOS 模拟器与原生鸿蒙开发预览均已发布 1.5.20（构建 88），包源码固定 f5edbb4ec036c20523b8cde6669e7d4771186879。自建版本独立递增，初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
 
 ## 必须保留的行为
 
@@ -281,3 +281,19 @@ arboard精确3提交/1文件只将X11选择请求错误改为trace后继续，�
 Linux uinput失败清理、Linux active-seat0 OS-login和剪贴板补丁仅文本通过。特别是上游Linux>=1.5.6判定会把自建旧1.5.19误认成支持OsLogin，而其Linux接收分支尚不存在；保留私有版本和权限门禁，需另验协议能力兼容。Windows/Android滚轮、Switch Sides配置读取、CM信用流水线与两项官方文档/检查器补丁原样文本失败；缺失滚轮上下文/官方流程不直接恢复，不执行上游模板里的环境或公开证据操作。未验证真实uinput失败、登录/锁屏/会话、平台滚轮、API配置或CM混合版本行为。
 
 仅推进观察点115f0e8及日期，pending142+9=151，PR #16承接125新增+26旧项；连续d46和原19条完整/部分记录逐字保留，已有完成范围不重复采用。旧OpenSSL/DRM/WebRTC/剪贴板等限制继续保持。本次记录回归面为空；既有账号/授权/加密、Mac定制、签名双确认升级及手机分发/系统授权/停止撤销边界保持，生产服务、后台、密钥、防火墙、代理和本机应用/权限未改。
+
+## 2026-12-19 1.5.20（构建 88）发布记录
+
+四个标签都指向 f5edbb4ec036c20523b8cde6669e7d4771186879。桌面稳定版包含 Windows x64 EXE／MSI、Mac Apple Silicon／Intel DMG 和 Linux x64 DEB／两种 RPM。M 芯片选择 aarch64.dmg。Android ARM64 APK 沿用持久签名证书，兼容 APK 的旧版鸿蒙可使用该渠道。iOS 提供 ARM64 模拟器预览。原生鸿蒙提供 API20 Beta1 SDK 构建的未签名 HAP 开发预览。[v1.5.20](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/v1.5.20) · [android-v1.5.20](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/android-v1.5.20) · [mobile-preview-v1.5.20](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/mobile-preview-v1.5.20) · [ohos-preview-v1.5.20](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/ohos-preview-v1.5.20)
+
+候选四组工作流在同一提交通过，发布步骤按候选门禁跳过。桌面正式构建核对四种平台、完整七包、日志隐私、SHA256SUMS 和独立 Ed25519 更新元数据与签名。移动 main 构建核对 APK 的 v1／v2／v3 签名及持久证书、同一次构建的未签名条目载荷和 iOS ZIP。四个标签及其 20 项资产均已独立读回。[49952720217](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/49952720217) · [49952789126](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/49952789126) · [49952561559](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/49952561559) · [49952795757](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/49952795757) · [50427176143](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50427176143) · [50440571411](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50440571411)
+
+两台专用 API 37 ARM64 模拟器验证了真实签名 1.5.19+87 到 1.5.20+88 的覆盖升级，分别使用 4 KB 和 16 KB 页面。安装 UID 与首次安装时间保留，启动后同一进程存活 15 秒。16 KB 模拟器通过 Android 正常录屏授权启动共享，停止后 MediaProjection 清空，辅助功能保持关闭。iOS 与原生鸿蒙为开发预览，物理设备、屏幕帧传输及跨网验收仍待完成；macOS DMG 仍未经 Apple 公证。
+
+本版运行差异只在 `flutter/lib/common/widgets/remote_input.dart`。Android 和 iOS 控制端在鼠标模式下取消双击拖拽时，通过既有权限检查释放已发送的左键，正常结束也使用同一释放逻辑。对应一项可见行为回归，其余该提交文件为一致版本和构建号。既有严格 Key、账号与设备授权、端到端加密、确认式更新和手机共享权限继续由原来的入口执行。
+
+只登记上游 ef2179ea044f90a36126b4b73949512cb20ff801 的原生 Android／iOS 控制端范围已发布，Web 范围继续待审，连续已集成基线仍为 d46c7c52521a311d3ada8eeacd4f13b94e321258。观察点推进至 e52d5a3c74c51fd0bd2862835576f529fb366940，共 170 项待审记录。新增观察包括 Wayland、Windows 输入／MSI、Mac 的多用户与输入、xterm 源更换和文档链接。这些观察及旧剪贴板草稿没有进入本版。本记录提交在四渠道发布后生成，安装包标签仍固定在经测源码。
+
+Android API 37 的活动投影状态转储保留系统诊断异常。启动字段、应用身份及停止后清空的字段分别核对通过。
+
+Windows 正式任务首次拉取锁定的剪贴板依赖时网络超时。确认依赖可达后，在同一工作流只重试 Windows 与下游正式发布器。其余三个桌面平台复用原产物并核对一致。
