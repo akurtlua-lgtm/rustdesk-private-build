@@ -2,11 +2,11 @@
   "upstream_repository": "rustdesk/rustdesk",
   "upstream_branch": "master",
   "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
-  "last_seen_commit": "e52d5a3c74c51fd0bd2862835576f529fb366940",
+  "last_seen_commit": "085b7a10a404a6b87d99735b7399f474f4e1bf93",
   "last_seen_stable_tag": "1.5.5",
   "last_seen_stable_published_at": "2026-12-08T11:40:02Z",
   "policy": "UPSTREAM_SYNC.md",
-  "checked_at": "2026-12-19",
+  "checked_at": "2026-12-20",
   "pending_commits": [
     "bec9853f0d91524cd03a5ed6a7ce98b8f6f63c21",
     "66992ab7378af5052fde486c00cbde6aaa613160",
@@ -177,7 +177,17 @@
     "dff642df15a7cbb21da025bd2c08879df464c8a9",
     "15624fb6f84f6edd4fc4b2e45f3ef13e168c4383",
     "4bc7c92123808c7d10289b0792b87504feedd9dd",
-    "e52d5a3c74c51fd0bd2862835576f529fb366940"
+    "e52d5a3c74c51fd0bd2862835576f529fb366940",
+    "ab110839387f69c406fe2853ef40354bb4302625",
+    "b93b33602952d68058efee7ba1ee8b15563a4e14",
+    "7c6e7b8af8c19b681abe171e0240f6c31f61deed",
+    "6bed301dde9bdec941fe68bd8b8ddb76d6811a72",
+    "895e5bfb2204e03ba07519e3fc2fc733b9bebc48",
+    "7e4f03952b6a94a96690de212b2e7c5411bd232f",
+    "90c8cff4b9dc60ddbaf741297ba2874c18e6fe3b",
+    "65131e61131d90f3609a48c9945ae9ce8adb2b2c",
+    "fea5ca3fcde562d456f2e977e3366ff1eb159907",
+    "085b7a10a404a6b87d99735b7399f474f4e1bf93"
   ],
   "partially_integrated_commits": [
     {
@@ -393,6 +403,28 @@
       "formal_run": 50427176143,
       "mobile_main_run": 50440571411,
       "verified_at": "2026-12-19"
+    },
+    {
+      "commit": "895e5bfb2204e03ba07519e3fc2fc733b9bebc48",
+      "scope": "Native Flutter logical-key replay only. Track and release held left and right Alt independently through the existing authorization and release path.",
+      "remaining_scope": "The shared Web modifier behavior and separate upstream Web AltGr patch are outside the release.",
+      "fully_integrated": false,
+      "release": "v1.5.21",
+      "source_commit": "471121e1e27262fa800122b79fd582cf125356b5",
+      "formal_run": 50619065648,
+      "mobile_main_run": 50627468436,
+      "verified_at": "2026-12-20"
+    },
+    {
+      "commit": "085b7a10a404a6b87d99735b7399f474f4e1bf93",
+      "scope": "Native iOS controller to an identified Windows peer only. Include the Num Lock bit in keypad requests through the existing authorization and host lock-state restoration.",
+      "remaining_scope": "All Linux peers, including X11 and older peers without positive compositor identification, keep the prior mask. macOS, unknown peers, other controllers and physical device timing are outside the adapted scope.",
+      "fully_integrated": false,
+      "release": "v1.5.21",
+      "source_commit": "471121e1e27262fa800122b79fd582cf125356b5",
+      "formal_run": 50619065648,
+      "mobile_main_run": 50627468436,
+      "verified_at": "2026-12-20"
     }
   ]
 }
