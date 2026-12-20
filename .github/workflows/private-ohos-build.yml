@@ -14,8 +14,8 @@ concurrency:
 
 env:
   RD_PRIVATE_MOBILE_SCREEN_SHARING: 'true'
-  VERSION: '1.5.20'
-  BUILD_NUMBER: '88'
+  VERSION: '1.5.21'
+  BUILD_NUMBER: '89'
   MOBILE_APPLICATION_ID: 'io.github.akurtlualgtm.rustdesk'
   VCPKG_COMMIT_ID: '9e593bb18ea69cc5095e012465dcd675a822ed0d'
 

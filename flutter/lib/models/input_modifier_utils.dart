@@ -1,6 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+// iOS doesn't reliably report NumLock, so request a numeric keypad on Windows.
+int iosLockModes(int capsLockBit, int numLockBit,
+    {required bool capsLock, required bool windowsPeer}) {
+  return (capsLock ? 1 << capsLockBit : 0) |
+      (windowsPeer ? 1 << numLockBit : 0);
+}
+
 /// Identifies where terminal input originated so paste data can bypass all
 /// keyboard-only transformations.
 enum TerminalInputSource {
