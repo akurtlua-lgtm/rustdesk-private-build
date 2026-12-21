@@ -3448,8 +3448,7 @@ mod tests {
 
     #[tokio::test]
     async fn api_tcp_proxy_rejects_unsecured_transport() {
-        init_sodium();
-        let (key, _) = server_key();
+        let key = encode64([0; 32]);
         let host = rendezvous_stub(|mut stream| async move {
             let mut message = RendezvousMessage::new();
             message.set_register_peer_response(RegisterPeerResponse::new());
