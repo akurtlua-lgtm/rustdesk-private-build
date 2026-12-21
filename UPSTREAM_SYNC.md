@@ -3,7 +3,7 @@
 上游：https://github.com/rustdesk/rustdesk ，跟踪 master 的新提交和正式发布。
 目标：https://github.com/akurtlua-lgtm/rustdesk-private-build 。
 
-源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。连续已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258。2026-12-20 核对上游正式版为 1.5.5，发布于 2026-12-08。本仓库桌面稳定版、Android 正式版、iOS 模拟器与原生鸿蒙开发预览均已发布 1.5.21（构建 89），包源码固定 471121e1e27262fa800122b79fd582cf125356b5。自建版本独立递增，初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
+源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。连续已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258。2026-12-21 核对上游正式版为 1.5.5，发布于 2026-12-08。本仓库桌面稳定版、Android 正式版、iOS 模拟器与原生鸿蒙开发预览均已发布 1.5.22（构建 90），包源码固定 d08a52b5d905586a2e82d902292195d38ae32d3d。自建版本独立递增，初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
 
 ## 必须保留的行为
 
@@ -311,3 +311,19 @@ API 37 ARM64 专用 4 KB／16 KB 模拟器从真实签名 1.5.20+88 覆盖安装
 仅登记 895e5bfb2204e03ba07519e3fc2fc733b9bebc48 的原生 Alt 释放和 085b7a10a404a6b87d99735b7399f474f4e1bf93 的 iOS 至 Windows 小键盘范围。Web 和其余 Linux 路径继续待审。连续已集成基线仍为 d46c7c52521a311d3ada8eeacd4f13b94e321258，观察点为 085b7a10a404a6b87d99735b7399f474f4e1bf93，共有 180 项待审记录。Linux 隐私模式、锁屏失败处理、Super／Win 键、macOS 快速退出重启、DRM 辅助库及窗口状态等范围未进入本版。安装包标签固定在经测源码，发布记录在四渠道完成后提交。
 
 Android API 37 活动投影状态转储保留系统诊断异常。共享启动、应用身份、停止后清空均通过独立字段检查。
+
+## 2026-12-21 1.5.22（构建 90）发布记录
+
+四个发布标签都指向 d08a52b5d905586a2e82d902292195d38ae32d3d。桌面稳定版提供 Windows x64 EXE／MSI、macOS Apple Silicon／Intel DMG 和 Linux x64 DEB／两种 RPM。Android ARM64 正式包继续使用持久签名证书，兼容 APK 的旧版鸿蒙走同一渠道。iOS 提供 ARM64 模拟器预览，原生鸿蒙提供 API20 Beta1 SDK 的未签名 HAP。[v1.5.22](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/v1.5.22) · [android-v1.5.22](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/android-v1.5.22) · [mobile-preview-v1.5.22](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/mobile-preview-v1.5.22) · [ohos-preview-v1.5.22](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/ohos-preview-v1.5.22)
+
+同源码四组候选通过并按分支门禁跳过发布。桌面 main 验证四种平台、七包、实际日志隐私、SHA256SUMS、Ed25519 更新元数据与 .sig。Apple Silicon DMG 静态验证版本、签名及 22 个 arm64 Mach-O 组件。移动 main 核对 Android v1／v2／v3 签名、同次未签名条目与 iOS ZIP 的来源和摘要。原生鸿蒙保留同源候选 HAP 的实际构建来源。四个标签及 20 项资产已独立读回。[50715972270](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50715972270) · [50715991032](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50715991032) · [50715960188](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50715960188) · [50716015375](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50716015375) · [50727048133](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50727048133) · [50739121579](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50739121579)
+
+专用离线 API 37 ARM64 模拟器完成 4 KB 和 16 KB 两种页面环境的真实签名 1.5.21+89 至 1.5.22+90 覆盖升级。两组保留 UID、首次安装时间和同一进程存活 15 秒。16 KB 模拟器正常录屏授权、启动共享并停止到 MediaProjection 清空，辅助功能保持关闭。iOS 和原生鸿蒙仍为开发预览，物理设备、实际画面传输和跨网验收待做，macOS DMG 仍未经 Apple 公证。
+
+运行差异限于 src/common.rs 的原始 TCP API 代理和 OIDC 诊断、src/hbbs_http/account.rs 的浏览器授权 URL 与 OIDC 诊断、Flutter 的 common.dart、main.dart 和六个桌面窗口处理器的日志，以及 Android InputService.kt 和 KeyboardKeyEventMapper.kt 的日志。代理在复用现有验签和密钥交换后发送请求。登录和输入诊断保留事件与结果，省略私密参数。src/ui/install.tis 既有手动隐私链接改用 HTTPS。其余配套差异为 enigo 模板链接、原生及 Flutter 回归、Windows x64 便携包的 Brotli 1.2.1 wheel 哈希及一致版本。三个原生 Rust 回归、Flutter 新 URI 行为和原有授权测试均在对应 CI 入口核验。
+
+完整登记 915acc442 和 70e85d261 的两个 HTTPS 链接，局部登记 df2602df 的 TCP API 加密门槛和 0d0ed8b3 的诊断、OIDC 浏览器协议及 Windows x64 打包器哈希。连续基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258，观察点为 0d0ed8b3ebaffb79f996c24dd583f84fc1c8ce37，还有 185 项待审。Windows 剪贴板、终端粘贴、音频和截图权限、滚轮、Android 隧道提示、Windows 临时脚本及其它平台或工作流范围继续待验。四个发布标签固定经测源码，发布资料在四渠道验收后另行提交。
+
+首轮 Windows 候选的保存密码回归失败。修订统一两项持久化测试的配置命名空间，并在并行套件的 API 测试中使用确定的公钥样本。原有断言继续执行，最终同源候选与正式构建均通过。
+
+Android API 37 活动投影转储保留诊断异常，应用身份、活动字段及停止后清空均经独立检查。

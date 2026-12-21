@@ -2,11 +2,11 @@
   "upstream_repository": "rustdesk/rustdesk",
   "upstream_branch": "master",
   "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
-  "last_seen_commit": "085b7a10a404a6b87d99735b7399f474f4e1bf93",
+  "last_seen_commit": "0d0ed8b3ebaffb79f996c24dd583f84fc1c8ce37",
   "last_seen_stable_tag": "1.5.5",
   "last_seen_stable_published_at": "2026-12-08T11:40:02Z",
   "policy": "UPSTREAM_SYNC.md",
-  "checked_at": "2026-12-20",
+  "checked_at": "2026-12-21",
   "pending_commits": [
     "bec9853f0d91524cd03a5ed6a7ce98b8f6f63c21",
     "66992ab7378af5052fde486c00cbde6aaa613160",
@@ -187,7 +187,12 @@
     "90c8cff4b9dc60ddbaf741297ba2874c18e6fe3b",
     "65131e61131d90f3609a48c9945ae9ce8adb2b2c",
     "fea5ca3fcde562d456f2e977e3366ff1eb159907",
-    "085b7a10a404a6b87d99735b7399f474f4e1bf93"
+    "085b7a10a404a6b87d99735b7399f474f4e1bf93",
+    "df2602df264d38c291cca7954e3e4417ad8da64e",
+    "c7436845123b0daf642d8cdcea5462fa2b0d66ff",
+    "dbf38e09a0345bb230bd10ef36f818a6086cb65f",
+    "ce7424b360ac757a23796f218100bed6f667d576",
+    "0d0ed8b3ebaffb79f996c24dd583f84fc1c8ce37"
   ],
   "partially_integrated_commits": [
     {
@@ -425,6 +430,48 @@
       "formal_run": 50619065648,
       "mobile_main_run": 50627468436,
       "verified_at": "2026-12-20"
+    },
+    {
+      "commit": "915acc442a90e07e79ebcf0c7ed2136a9f01dabb",
+      "scope": "Use HTTPS for the existing XY Problem link in the enigo issue template.",
+      "fully_integrated": true,
+      "release": "v1.5.22",
+      "source_commit": "d08a52b5d905586a2e82d902292195d38ae32d3d",
+      "formal_run": 50727048133,
+      "mobile_main_run": 50739121579,
+      "verified_at": "2026-12-21"
+    },
+    {
+      "commit": "70e85d26158b10999b3d23c2705862b1c8d30fa1",
+      "scope": "Use HTTPS for the existing user-initiated legacy installer privacy link.",
+      "fully_integrated": true,
+      "release": "v1.5.22",
+      "source_commit": "d08a52b5d905586a2e82d902292195d38ae32d3d",
+      "formal_run": 50727048133,
+      "mobile_main_run": 50739121579,
+      "verified_at": "2026-12-21"
+    },
+    {
+      "commit": "df2602df264d38c291cca7954e3e4417ad8da64e",
+      "scope": "Require the authenticated rendezvous key exchange to encrypt the raw TCP API proxy transport before transmitting a request, with a focused regression.",
+      "fully_integrated": false,
+      "release": "v1.5.22",
+      "source_commit": "d08a52b5d905586a2e82d902292195d38ae32d3d",
+      "formal_run": 50727048133,
+      "mobile_main_run": 50739121579,
+      "verified_at": "2026-12-21",
+      "remaining_scope": "Keep the separate required and legacy connection helpers, their existing diagnostics and HTTPS/WebSocket selection."
+    },
+    {
+      "commit": "0d0ed8b3ebaffb79f996c24dd583f84fc1c8ce37",
+      "scope": "Restrict OIDC authorization navigation to HTTP(S) and redact OIDC diagnostics, Flutter launch/link/window parameters and Android input text, key codes and node details. Hash-check Windows x64 Brotli wheels for the private active portable EXE job at the existing 1.2.1 version.",
+      "fully_integrated": false,
+      "release": "v1.5.22",
+      "source_commit": "d08a52b5d905586a2e82d902292195d38ae32d3d",
+      "formal_run": 50727048133,
+      "mobile_main_run": 50739121579,
+      "verified_at": "2026-12-21",
+      "remaining_scope": "Remaining upstream clipboard and file policy, terminal paste, audio, capture/display count, wheel, Android tunnel prompts, Windows script lifetime, AppImage and official CI hardening are pending."
     }
   ]
 }
