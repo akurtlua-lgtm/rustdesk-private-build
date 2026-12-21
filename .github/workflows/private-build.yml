@@ -34,7 +34,7 @@ env:
   FLUTTER_MACOS_ARM_VERSION: "3.44.9"
   # for arm64 linux because official Dart SDK does not work
   FLUTTER_ELINUX_VERSION: "3.16.9"
-  TAG_NAME: "v1.5.21"
+  TAG_NAME: "v1.5.22"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
   # vcpkg version: 2026.07.29
   # If we change the `VCPKG COMMIT_ID`, please remember:
@@ -45,7 +45,7 @@ env:
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
   VCPKG_CMAKE_VERSION: "4.3.0"
   ARMV7_VCPKG_COMMIT_ID: "6f29f12e82a8293156836ad81cc9bf5af41fe836" # 2025.01.13, got "/opt/artifacts/vcpkg/vcpkg: No such file or directory" with latest version
-  VERSION: "1.5.21"
+  VERSION: "1.5.22"
   NDK_VERSION: "r28c"
   #signing keys env variable checks
   ANDROID_SIGNING_KEY: "${{ secrets.ANDROID_SIGNING_KEY }}"
@@ -414,7 +414,7 @@ jobs:
         run: |
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
-          pip3 install -r requirements.txt
+          pip3 install --only-binary=:all: --require-hashes --force-reinstall -r ../../.github/requirements/portable-pack.txt
           python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
           popd
           mkdir -p ./SignOutput
@@ -787,6 +787,14 @@ jobs:
           FEATURES=$(./build.py --flutter --hwcodec --unix-file-copy-paste ${{ matrix.job.extra-build-args }} --print-features)
           cargo test --locked --release --lib --features "$FEATURES" sodium_startup_tests | tee "$RUNNER_TEMP/sodium-startup-tests.log"
           grep -F 'initialized_entries_preserve_authentication ... ok' "$RUNNER_TEMP/sodium-startup-tests.log"
+
+      - name: Verify Intel API and OIDC hardening
+        if: matrix.job.arch == 'x86_64'
+        run: |
+          FEATURES=$(./build.py --flutter --hwcodec --unix-file-copy-paste ${{ matrix.job.extra-build-args }} --print-features)
+          cargo test --locked --release --lib --features "$FEATURES" api_tcp_proxy_rejects_unsecured_transport
+          cargo test --locked --release --lib --features "$FEATURES" oidc_retry_logs_omit_error_details
+          cargo test --locked --release --lib --features "$FEATURES" oidc_authorization_uri_uses_an_http_browser_scheme
 
       - name: Verify Intel Telegram request security
         if: matrix.job.arch == 'x86_64'

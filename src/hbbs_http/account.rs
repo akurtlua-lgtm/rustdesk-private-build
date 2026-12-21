@@ -21,10 +21,16 @@ const REQUESTING_ACCOUNT_AUTH: &str = "Requesting account auth";
 const WAITING_ACCOUNT_AUTH: &str = "Waiting account auth";
 const LOGIN_ACCOUNT_AUTH: &str = "Login account auth";
 
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Clone)]
 pub struct OidcAuthUrl {
     code: String,
     url: Url,
+}
+
+impl OidcAuthUrl {
+    fn is_browser_url(&self) -> bool {
+        matches!(self.url.scheme(), "http" | "https")
+    }
 }
 
 #[derive(Debug, Deserialize, Serialize, Default, Clone)]
@@ -254,8 +260,8 @@ impl OidcSession {
         remember_me: bool,
         auth_attempt: u64,
     ) {
+        log::info!("Requesting OIDC authorization");
         let auth_request_res = Self::auth(&api_server, &op, &id, &uuid);
-        log::info!("Request oidc auth result: {:?}", &auth_request_res);
         if !Self::auth_attempt_is_current(auth_attempt) {
             return;
         }
@@ -278,6 +284,15 @@ impl OidcSession {
                 return;
             }
         };
+        // The UI hands this URL to the OS, which would also open file:, UNC or other handlers.
+        if !code_url.is_browser_url() {
+            Self::set_state_if_current(
+                auth_attempt,
+                REQUESTING_ACCOUNT_AUTH,
+                "Invalid auth response".to_owned(),
+            );
+            return;
+        }
 
         {
             let mut session = OIDC_SESSION.write().unwrap();
@@ -331,12 +346,18 @@ impl OidcSession {
                         return;
                     }
                 }
-                Ok(_) => {
-                    // ignore
-                }
-                Err(err) => {
-                    log::trace!("Failed query oidc {}", err);
-                    // ignore
+                // Each failure has its own throttle. Raw errors can contain the login code.
+                Err(err) if !err.is::<serde_json::Error>() => hbb_common::throttled_log!(
+                    crate::common::API_LOG_INTERVAL,
+                    warn,
+                    "OIDC polling failed (request failed), retrying"
+                ),
+                Err(_) | Ok(HbbHttpResponse::ErrorFormat | HbbHttpResponse::DataTypeFormat) => {
+                    hbb_common::throttled_log!(
+                        crate::common::API_LOG_INTERVAL,
+                        warn,
+                        "OIDC polling failed (invalid response), retrying"
+                    );
                 }
             }
             Self::sleep(QUERY_INTERVAL_SECS);
@@ -396,5 +417,25 @@ impl OidcSession {
 
     pub fn get_result() -> AuthResult {
         OIDC_SESSION.read().unwrap().get_result_()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn oidc_authorization_uri_uses_an_http_browser_scheme() {
+        for (url, expected) in [
+            ("https://identity.example.test/authorize", true),
+            ("http://identity.example.test/authorize", true),
+            ("sample-app:authorize", false),
+        ] {
+            let auth_url = OidcAuthUrl {
+                code: String::new(),
+                url: Url::parse(url).unwrap(),
+            };
+            assert_eq!(auth_url.is_browser_url(), expected);
+        }
     }
 }

@@ -1,5 +1,5 @@
 Name:       rustdesk
-Version:    1.5.21
+Version:    1.5.22
 Release:    0
 Summary:    RPM package
 License:    GPL-3.0
