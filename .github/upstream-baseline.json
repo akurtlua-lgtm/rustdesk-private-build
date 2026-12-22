@@ -2,11 +2,11 @@
   "upstream_repository": "rustdesk/rustdesk",
   "upstream_branch": "master",
   "integrated_commit": "d46c7c52521a311d3ada8eeacd4f13b94e321258",
-  "last_seen_commit": "0d0ed8b3ebaffb79f996c24dd583f84fc1c8ce37",
+  "last_seen_commit": "bfd51e9259dd838eb6e5e90d7b31de825c477581",
   "last_seen_stable_tag": "1.5.5",
   "last_seen_stable_published_at": "2026-12-08T11:40:02Z",
   "policy": "UPSTREAM_SYNC.md",
-  "checked_at": "2026-12-21",
+  "checked_at": "2026-12-22",
   "pending_commits": [
     "bec9853f0d91524cd03a5ed6a7ce98b8f6f63c21",
     "66992ab7378af5052fde486c00cbde6aaa613160",
@@ -192,7 +192,11 @@
     "c7436845123b0daf642d8cdcea5462fa2b0d66ff",
     "dbf38e09a0345bb230bd10ef36f818a6086cb65f",
     "ce7424b360ac757a23796f218100bed6f667d576",
-    "0d0ed8b3ebaffb79f996c24dd583f84fc1c8ce37"
+    "0d0ed8b3ebaffb79f996c24dd583f84fc1c8ce37",
+    "e71a2b0b31f64e167d0ec5a0dd477e73b8d43186",
+    "6bed2a26909576d981ce1bccee079777ec74efb2",
+    "51e32937abebe71d2c797188e14c411c8791a03b",
+    "bfd51e9259dd838eb6e5e90d7b31de825c477581"
   ],
   "partially_integrated_commits": [
     {
@@ -472,6 +476,17 @@
       "mobile_main_run": 50739121579,
       "verified_at": "2026-12-21",
       "remaining_scope": "Remaining upstream clipboard and file policy, terminal paste, audio, capture/display count, wheel, Android tunnel prompts, Windows script lifetime, AppImage and official CI hardening are pending."
+    },
+    {
+      "commit": "51e32937abebe71d2c797188e14c411c8791a03b",
+      "scope": "Gate Windows virtual-display changes with the existing host keyboard and View Only checks. Hide native Flutter controls and shortcut eligibility when keyboard permission is denied or View Only is active. Suppress native manual changes and saved display restoration in View Only.",
+      "fully_integrated": false,
+      "release": "v1.5.23",
+      "source_commit": "319586244993c5d8eed4392d5956fc8a63141c9c",
+      "formal_run": 50962506483,
+      "mobile_main_run": 50992780382,
+      "verified_at": "2026-12-22",
+      "remaining_scope": "Shared keyboard-state reset, peer-keyboard checks in the Rust client and Web are outside this backport. Windows IDD driver interaction and mixed-version reconnect need runtime acceptance."
     }
   ]
 }

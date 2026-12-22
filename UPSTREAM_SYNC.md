@@ -3,7 +3,7 @@
 上游：https://github.com/rustdesk/rustdesk ，跟踪 master 的新提交和正式发布。
 目标：https://github.com/akurtlua-lgtm/rustdesk-private-build 。
 
-源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。连续已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258。2026-12-21 核对上游正式版为 1.5.5，发布于 2026-12-08。本仓库桌面稳定版、Android 正式版、iOS 模拟器与原生鸿蒙开发预览均已发布 1.5.22（构建 90），包源码固定 d08a52b5d905586a2e82d902292195d38ae32d3d。自建版本独立递增，初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
+源码基线及上次已观察版本记录在 `.github/upstream-baseline.json`。连续已集成 master 基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258。2026-12-22 核对上游正式版为 1.5.5，发布于 2026-12-08。本仓库桌面稳定版、Android 正式版、iOS 模拟器与原生鸿蒙开发预览均已发布 1.5.23（构建 91），包源码固定 319586244993c5d8eed4392d5956fc8a63141c9c。自建版本独立递增，初始订阅基线为 95cca3f661f635b3cc85c04935fe8d96d8f432ef。
 
 ## 必须保留的行为
 
@@ -327,3 +327,23 @@ Android API 37 活动投影状态转储保留系统诊断异常。共享启动�
 首轮 Windows 候选的保存密码回归失败。修订统一两项持久化测试的配置命名空间，并在并行套件的 API 测试中使用确定的公钥样本。原有断言继续执行，最终同源候选与正式构建均通过。
 
 Android API 37 活动投影转储保留诊断异常，应用身份、活动字段及停止后清空均经独立检查。
+
+## 2026-12-22 1.5.23（构建 91）发布记录
+
+四个发布标签都指向 319586244993c5d8eed4392d5956fc8a63141c9c。桌面稳定版提供 Windows x64 EXE／MSI、macOS Apple Silicon／Intel DMG 和 Linux x64 DEB／两种 RPM。Android ARM64 正式包继续使用持久签名证书，兼容 APK 的旧版鸿蒙走同一渠道。iOS 提供 ARM64 模拟器预览，原生鸿蒙提供 API20 Beta1 SDK 的未签名 HAP。[v1.5.23](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/v1.5.23) · [android-v1.5.23](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/android-v1.5.23) · [mobile-preview-v1.5.23](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/mobile-preview-v1.5.23) · [ohos-preview-v1.5.23](https://github.com/akurtlua-lgtm/rustdesk-private-build/releases/tag/ohos-preview-v1.5.23)
+
+同源码四组候选通过并按分支门禁跳过发布。桌面 main 验证四种平台、七包、实际日志隐私、SHA256SUMS、Ed25519 更新元数据与 .sig。Apple Silicon DMG 静态验证版本、签名及 22 个 arm64 Mach-O 组件。移动 main 核对 Android v1／v2／v3 签名、同次未签名条目与 iOS ZIP 的来源和摘要。原生鸿蒙保留同源候选 HAP 的实际构建来源。四个标签及 20 项资产已独立读回。[50943345673](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50943345673) · [50943372656](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50943372656) · [50943327784](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50943327784) · [50943406628](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50943406628) · [50962506483](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50962506483) · [50992780382](https://github.com/akurtlua-lgtm/rustdesk-private-build/actions/runs/50992780382)
+
+专用离线 API 37 ARM64 模拟器完成 4 KB 和 16 KB 两种页面环境的真实签名 1.5.22+90 至 1.5.23+91 覆盖升级。两组保留 UID、首次安装时间和同一进程存活 15 秒。16 KB 模拟器正常录屏授权、启动共享并停止到 MediaProjection 清空，辅助功能保持关闭。iOS 和原生鸿蒙仍为开发预览，物理设备、实际画面传输和跨网验收待做，macOS DMG 仍未经 Apple 公证。
+
+`src/server/connection.rs` 在 Windows 已授权远控会话中，于调用驱动前检查键盘许可与仅查看状态。`flutter/lib/common/widgets/toolbar.dart` 隐藏原生客户端缺少键盘许可或处于仅查看时的虚拟显示器菜单和快捷键操作。`src/flutter_ffi.rs` 阻止仅查看时发送和保存手动请求，`src/client/io_loop.rs` 阻止仅查看时恢复已保存的虚拟显示器。Flutter 新回归覆盖许可、仅查看、撤销及恢复。
+
+局部登记 51e32937 的虚拟显示器权限范围。重连复用的通用键盘状态保持原状，旧桌面被控端可省略初始正向授权。Windows 实际虚拟显示驱动和混合版本重连待验，Rust 发送端根据被控端键盘许可阻止发送的逻辑留待兼容验证。剪贴板锁定依赖的自建增量为 29 个提交，含 Windows、macOS 与 Linux X11 范围，留待原生兼容测试。瑞典语现有译文和自建仓库未采用的上游测试夹具保持原样。连续集成基线为 d46c7c52521a311d3ada8eeacd4f13b94e321258，观察点为 bfd51e9259dd838eb6e5e90d7b31de825c477581，共 189 项待审。四个发布标签固定经测源码，发布资料在四渠道验收后另行提交。
+
+iOS 原生候选的 macOS 验证在分配 GitHub 托管运行器前取消。同一次候选构建重试 2 次受影响的任务，原成功任务的真实日志和产物来源经复核。
+
+移动候选的 iOS 模拟器任务也在分配运行器前取消。同一次候选构建重试该任务，Android 与桥接任务继续采用原先通过的同源构建和真实日志。
+
+Android API 37 活动投影转储保留诊断异常，应用身份、活动字段及停止后清空均经独立检查。
+
+正式桌面的 Apple Silicon 任务因托管运行器未分配而取消，同一次构建重试该任务和下游发布器。Windows、Intel macOS 和 Linux 复用了原运行的测试、日志和安装包，来源与摘要均经独立核对。
