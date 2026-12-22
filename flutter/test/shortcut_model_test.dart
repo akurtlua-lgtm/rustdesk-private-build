@@ -5,7 +5,10 @@ import 'package:dash_chat_2/dash_chat_2.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_hbb/common.dart' show SessionID;
+import 'package:flutter_hbb/common/shared_state.dart';
 import 'package:flutter_hbb/common/widgets/keyboard_shortcuts/shortcut_constants.dart';
+import 'package:flutter_hbb/common/widgets/toolbar.dart'
+    show showVirtualDisplayMenu;
 import 'package:flutter_hbb/generated_bridge.dart';
 import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/models/chat_model.dart';
@@ -59,6 +62,10 @@ class _LegacyBinding extends _ChatBinding {
   bool sessionGetToggleOptionSync(
           {required SessionID sessionId, required String arg, dynamic hint}) =>
       false;
+
+  @override
+  int versionToNumber({required String v, dynamic hint}) =>
+      v.split('.').fold(0, (version, part) => version * 100 + int.parse(part));
 
   @override
   String mainGetInputSource({dynamic hint}) => 'Input source 2';
@@ -118,6 +125,8 @@ class _Session extends Fake implements FFI {
   @override
   late final FfiModel ffiModel = FfiModel(WeakReference(this));
   @override
+  late final InputModel inputModel = InputModel(WeakReference(this));
+  @override
   late final _Chat chatModel = _Chat(this);
   @override
   late ShortcutModel shortcutModel;
@@ -137,6 +146,37 @@ void main() {
   });
 
   tearDown(() => model.clear());
+
+  test('Virtual display controls require keyboard access and control mode', () {
+    platformFFI.setBindingForTesting(_LegacyBinding());
+    final id = session.id;
+    final ffiModel = session.ffiModel;
+    KeyboardEnabledState.init(id);
+    ShowRemoteCursorState.init(id);
+    addTearDown(() {
+      session.inputModel.disposeRelativeMouseMode();
+      KeyboardEnabledState.delete(id);
+      ShowRemoteCursorState.delete(id);
+      ffiModel.dispose();
+    });
+    ffiModel.pi
+      ..platform = kPeerPlatformWindows
+      ..version = '1.5.0'
+      ..platformAdditions = {
+        kPlatformAdditionsIsInstalled: true,
+        kPlatformAdditionsIddImpl: 'rustdesk_idd',
+      };
+
+    expect(showVirtualDisplayMenu(session), isTrue);
+    ffiModel.setViewOnly(id, true);
+    expect(showVirtualDisplayMenu(session), isFalse);
+    ffiModel.setViewOnly(id, false);
+    expect(showVirtualDisplayMenu(session), isTrue);
+    ffiModel.updatePermission({'keyboard': 'false'}, id);
+    expect(showVirtualDisplayMenu(session), isFalse);
+    ffiModel.updatePermission({'keyboard': 'true'}, id);
+    expect(showVirtualDisplayMenu(session), isTrue);
+  });
 
   for (final peer in [
     kPeerPlatformWindows,
